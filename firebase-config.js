@@ -1,11 +1,10 @@
-// Chaves do projeto Firebase "Hora Atividade".
-// Copie os valores em: Console do Firebase › Configurações do projeto › Seus apps › App da Web › SDK (Configuração).
+// Chaves do projeto Firebase "HA-Hora-Atividade".
 // Estas chaves identificam o projeto e podem ficar públicas; quem protege os dados são as regras do Firestore.
 export const firebaseConfig = {
-  apiKey: "COLE_AQUI",
-  authDomain: "COLE_AQUI",
-  projectId: "COLE_AQUI",
-  storageBucket: "COLE_AQUI",
-  messagingSenderId: "COLE_AQUI",
-  appId: "COLE_AQUI"
+  apiKey: "AIzaSyDeGWbK_qo9c-sarz0fBJy5gcM_ChmE3VI",
+  authDomain: "ha-hora-atividade.firebaseapp.com",
+  projectId: "ha-hora-atividade",
+  storageBucket: "ha-hora-atividade.firebasestorage.app",
+  messagingSenderId: "358306706464",
+  appId: "1:358306706464:web:6c49458c4015a0427a7845"
 };
