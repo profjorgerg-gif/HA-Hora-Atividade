@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hora Atividade 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: prático e sóbrio, como um livro-ponto bem escriturado.
+   IDEA: o livro de registro de horas do professor — lançamento, conferência, fechamento mensal.
+   PICTURE: o próprio sistema; no painel, cada semana contra a sua própria meta de HA.
+   COLOUR/TYPE: branco, tinta #14161a, verde-petróleo #0b5d63, âmbar só para excedente; Libre Caslon nos títulos, Inter no resto.
+   LAYOUT: barra lateral no computador, barra inferior + botão de lançar no celular. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--bg2:light-dark(#f3f5f5,#141d20);--ink:light-dark(#14161a,#e6eaeb);--mute:light-dark(#5d6670,#9aa6aa);--rule:light-dark(#dfe3e5,#263236);--teal:light-dark(#0b5d63,#4fb3b9);--teal2:light-dark(#d7ebec,#16373a);--amb:light-dark(#b25e00,#f0a24a);--amb2:light-dark(#fff1e0,#3a2610);--red:light-dark(#b3261e,#f2867e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4vw,40px)}h2{font-size:22px;margin-bottom:12px}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto;max-width:100%}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.side{background:var(--teal);color:#fff;padding:24px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.brand{font-family:"Libre Caslon Text",serif;font-size:21px;line-height:1.15;padding:0 10px 4px}
+.brand small{display:block;font:500 13px Inter,sans-serif;opacity:.8;margin-top:6px}
+.nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:8px;color:#fff;text-decoration:none;font-weight:500;opacity:.85}
+.nav a:hover{background:rgba(255,255,255,.1);opacity:1}
+.nav a[aria-current]{background:#fff;color:#0b5d63;opacity:1}
+.nav svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.side .navs{display:flex;flex-direction:column;gap:4px;margin-top:20px}
+.proto{margin-top:auto;font-size:13px;opacity:.85;padding:12px 10px;border-top:1px solid rgba(255,255,255,.25)}
+main{padding:clamp(20px,3.5vw,44px) max(4vw,16px) 96px;max-width:1240px;width:100%}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.top p{margin:6px 0 0;color:var(--mute)}
+.fab{display:none}
+@media(max-width:899px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ .side{position:fixed;inset:auto 0 0 0;height:auto;padding:4px 4px calc(4px + env(safe-area-inset-bottom));z-index:20;flex-direction:row}
+ .brand,.proto{display:none}
+ .side .navs{flex-direction:row;margin:0;width:100%;justify-content:space-around}
+ .nav a{flex-direction:column;gap:2px;font-size:12px;padding:6px 2px;min-height:56px;justify-content:center;flex:1}
+ .nav a[aria-current]{background:rgba(255,255,255,.16);color:#fff}
+ .nav a.hide-m{display:none}
+ .mhead{display:flex!important}
+ .fab{display:flex;position:fixed;right:16px;bottom:84px;width:60px;height:60px;border-radius:50%;background:var(--amb);color:#fff;border:0;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.25);z-index:21;text-decoration:none;font-size:32px;line-height:1}
+}
+.mhead{display:none;align-items:center;justify-content:space-between;gap:8px;padding:12px 16px;background:var(--teal);color:#fff;font-family:"Libre Caslon Text",serif;font-size:18px}
+.mhead a{color:#fff;font:500 14px Inter,sans-serif}.mhead .mav{gap:14px}
+@media print{.side,.mhead,.fab,.toast,.noprint{display:none!important}.app{display:block}main{padding:0;max-width:none}.view{display:none!important}#v-relatorio{display:block!important}body{background:#fff;color:#000}}
+</style>
+<style>
+body.out .app,body.out .mhead,body.out .fab{display:none!important}
+.home{display:none;min-height:100vh;background:var(--teal);color:#fff}
+body.out .home{display:flex;flex-direction:column}
+.hm-top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px max(5vw,16px);font-size:14px;opacity:.9}
+.hm-top b{font:400 20px "Libre Caslon Text",serif;opacity:1}
+.hm-main{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(16px,4vw,48px) max(5vw,16px) clamp(32px,5vw,64px);max-width:1240px;width:100%;margin:0 auto}
+.hm-main h1{font-size:clamp(38px,6vw,64px);line-height:1.02;color:#fff}
+.hm-main .lead{font-size:clamp(17px,1.6vw,19px);max-width:46ch;opacity:.92;margin:18px 0 26px}
+.hm-feat{display:grid;gap:14px;margin:0;padding:0;list-style:none;max-width:52ch}
+.hm-feat li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start}
+.hm-feat svg{width:36px;height:36px;padding:7px;border-radius:9px;background:rgba(255,255,255,.14);fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hm-feat b{display:block}.hm-feat span{opacity:.85;font-size:15px}
+.lcard{background:var(--bg);color:var(--ink);border-radius:16px;padding:clamp(22px,3vw,34px);box-shadow:0 24px 60px rgba(0,0,0,.28)}
+.lcard h2{font-size:26px;margin-bottom:6px}.lcard p{color:var(--mute);margin:0 0 20px;font-size:15px}
+.gbtn{width:100%;min-height:52px;display:flex;align-items:center;justify-content:center;gap:12px;border:1px solid var(--rule);border-radius:10px;background:var(--bg);cursor:pointer;font-weight:600;font-size:16px}
+.gbtn:hover{background:var(--bg2)}.gbtn svg{width:22px;height:22px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hmsg{margin:14px 0 0;font-size:14px;color:var(--mute)}.hmsg:empty{display:none}.hmsg.err{color:var(--red)}
+.hpend{display:grid;gap:8px;margin-top:16px;padding:14px;border:2px solid var(--amb);border-radius:10px;background:var(--amb2);font-size:14px}.hpend[hidden]{display:none}
+.gbtn:disabled{opacity:.6;cursor:wait}
+.lsim{display:grid;gap:12px;margin-top:16px;padding:16px;border:1px dashed var(--teal);border-radius:10px}.lsim[hidden]{display:none}
+.lsim small{color:var(--mute);font-size:13px}
+.lfoot{margin-top:18px;font-size:13px;color:var(--mute);border-top:1px solid var(--rule);padding-top:14px}
+.hm-foot{padding:16px max(5vw,16px);font-size:13px;opacity:.75;text-align:center}
+@media(max-width:820px){.hm-main{grid-template-columns:minmax(0,1fr)}.hm-main>div:first-child{display:contents}.hm-main h1{order:1}.hm-main .lead{order:2;margin-bottom:0}.lcard{order:3}.hm-feat{order:4}}
+.gbtn[hidden]{display:none}
+.who{display:flex;align-items:center;gap:10px;padding:12px 10px;border-top:1px solid rgba(255,255,255,.25);margin-top:auto}
+.av{width:38px;height:38px;border-radius:50%;background:#fff;color:#0b5d63;display:grid;place-items:center;font-weight:700;flex:none;font-size:15px}
+.who div{flex:1;font-size:13px;line-height:1.3;overflow:hidden}.who div b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.who button{border:1px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:8px;min-height:36px;padding:0 10px;cursor:pointer;font-size:13px}
+.side .proto{margin-top:0;border-top:0;padding-top:4px}
+.mhead .mav{display:flex;align-items:center;gap:8px}.mhead .av{width:32px;height:32px;font-size:13px}
+@media(max-width:899px){.who{display:none}}
+</style>
+<section class="home" aria-label="Página inicial">
+ <div class="hm-top"><b>Hora Atividade</b><span>CEDUP Hermann Hering · 2026</span></div>
+ <div class="hm-main">
+  <div>
+   <h1>Sua hora atividade registrada, conferida e pronta para entregar.</h1>
+   <p class="lead">Lance as atividades no celular ou no computador, acompanhe a HA de cada semana e gere o relatório mensal com o cabeçalho da escola.</p>
+   <ul class="hm-feat">
+    <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Lançamento rápido</b><span>Início agora, rascunho em andamento, modelos e várias atividades no mesmo horário.</span></div></li>
+    <li><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><div><b>HA da semana e do mês</b><span>Meta por disciplina, calendário letivo, feriados e saldo calculados sozinhos.</span></div></li>
+    <li><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg><div><b>Relatório e fechamento</b><span>Relatório mensal com cabeçalho oficial e mês fechado com registro de data.</span></div></li>
+   </ul>
+  </div>
+  <div class="lcard">
+   <h2>Entrar</h2>
+   <p>Use sua conta Google institucional ou pessoal.</p>
+   <button class="gbtn" id="h-google"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Entrar com Google</button>
+   <p class="hmsg" id="h-msg" role="status"></p>
+   <div class="hpend" id="h-pend" hidden><b>Acesso aguardando aprovação</b><span id="h-pendtxt"></span><button class="btn" id="h-sair2">Sair e entrar com outra conta</button></div>
+   <div class="lfoot">Os dados ficam no Firebase (Google), separados por professor, e sincronizam entre computador e celular. Cada professor só acessa os próprios lançamentos.</div>
+  </div>
+ </div>
+ <div class="hm-foot">CEDUP Hermann Hering · Sistema de controle de Hora Atividade</div>
+</section>
+<div class="mhead"><span>Hora Atividade 2026</span><span class="mav"><a href="#lei">Legislação</a><a href="#config" class="mav"><span class="av" id="u-av2"></span>Conta</a></span></div>
+<div class="app">
+<aside class="side">
+ <div class="brand">Hora Atividade<small>CEDUP Hermann Hering · 2026</small></div>
+ <nav class="nav navs" aria-label="Seções">
+  <a href="#painel" data-v="painel"><svg viewBox="0 0 24 24"><path d="M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z"/></svg>Painel</a>
+  <a href="#lancar" data-v="lancar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Lançar</a>
+  <a href="#registros" data-v="registros"><svg viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Registros</a>
+  <a href="#resumo" data-v="resumo"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>Resumo</a>
+  <a href="#relatorio" data-v="relatorio"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Relatório</a>
+  <a href="#lei" data-v="lei" class="hide-m"><svg viewBox="0 0 24 24"><path d="M12 3v18M5 7h14M7 7l-3 7a3 3 0 0 0 6 0zM17 7l-3 7a3 3 0 0 0 6 0zM8 21h8"/></svg>Legislação</a>
+  <a href="#config" data-v="config" class="hide-m"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.1V4a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.9H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Configurações</a>
+ </nav>
+ <div class="who"><span class="av" id="u-av"></span><div><b id="u-nome"></b><span id="u-mail"></span></div><button id="u-sair">Sair</button></div>
+ <div class="proto">Dados na nuvem · <span id="sync">sincronizado</span></div>
+</aside>
+<a class="fab" href="#lancar" aria-label="Novo lançamento">+</a>
+
+<main id="main">
+<style>
+.view[hidden]{display:none}
+.wkcard{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;align-items:center;padding:16px 18px;background:var(--teal2);border-radius:12px;margin-bottom:24px}
+.wkcard b.big{font:400 clamp(26px,4vw,36px)/1.1 "Libre Caslon Text",serif;color:var(--teal)}
+.wkcard .tr{grid-column:1/-1;height:12px;background:var(--bg);border-radius:6px;overflow:hidden}.wkcard .tr i{display:block;height:100%;background:var(--teal)}.wkcard .tr i.ok{background:var(--amb)}
+.wkcard p{margin:0;color:var(--mute);font-size:14px}.wkcard .st{font-weight:600;text-align:right}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);margin-bottom:28px}
+.kpi{padding:14px 16px 16px;border-right:1px solid var(--rule)}.kpi:last-child{border-right:0}
+.kpi span{display:block;font-size:13px;color:var(--mute)}
+.kpi b{display:block;font:400 clamp(26px,3.6vw,38px)/1.1 "Libre Caslon Text",serif;margin-top:6px}
+.kpi.pos b{color:var(--amb)}.kpi.neg b{color:var(--red)}
+.kpi em{font-style:normal;font-size:13px;color:var(--mute)}
+@media(max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:nth-child(2){border-right:0}.kpi:nth-child(-n+2){border-bottom:1px solid var(--rule)}}
+.grid2{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:32px 40px}
+@media(max-width:1000px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.card{border-top:1px solid var(--rule);padding-top:16px}
+.weeks{display:flex;align-items:flex-end;gap:10px;height:250px;border-bottom:1px solid var(--ink);margin-top:20px}
+.wk{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
+.wk .stk{width:min(64px,100%);display:flex;flex-direction:column;border-radius:4px 4px 0 0;overflow:hidden;min-height:1px}
+.stk i{display:block;width:100%;min-height:0}.stk .es{background:var(--teal)}.stk .fo{background:var(--teal);opacity:.42}
+.wkl .ok{color:var(--teal);font-weight:600}.wkl .pd{color:var(--red);font-weight:600}
+.aviso{padding:12px 16px;border:2px solid var(--amb);background:var(--amb2);border-radius:10px;margin-bottom:18px;font-size:15px}.aviso[hidden]{display:none}.aviso a{color:var(--teal);font-weight:600}
+.kpis2{border-top:0;margin-top:-28px}.kpis2 b{font-size:clamp(22px,3vw,30px)!important}
+.wkcard .sub{margin-top:4px}
+.wk i.over{background:linear-gradient(to top,var(--teal) var(--r),var(--amb) var(--r))}
+.wk i.under{background:var(--teal);opacity:.55}
+.wk .tg{position:absolute;left:4%;right:4%;border-top:2px dashed var(--ink);pointer-events:none}
+.wk b{font-size:13px;font-weight:600;margin-bottom:4px}
+.wkl{display:flex;gap:10px;margin-top:6px}.wkl span{flex:1;text-align:center;font-size:12px;color:var(--mute);line-height:1.3}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--mute);margin-top:12px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px}
+.legend i.ln{height:0;border-top:2px dashed var(--ink);border-radius:0;vertical-align:3px;width:18px}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:14px}
+.bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar .tr{grid-column:1/-1;height:10px;background:var(--bg2);border-radius:5px;overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--teal);border-radius:5px}
+.bar .tr i.ok{background:var(--amb)}.bar .df{font-size:13px;margin-left:8px}.df.p,.p{color:var(--amb);font-weight:600}.df.n,.n{color:var(--red);font-weight:600}
+.seg{display:inline-flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden}
+.seg button{border:0;background:none;padding:0 14px;min-height:40px;cursor:pointer;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--teal);color:#fff}
+select.pick,.fl select,.fl input{min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 10px}
+.empty{padding:28px;text-align:center;color:var(--mute);background:var(--bg2);border-radius:10px}
+.note{font-size:14px;color:var(--mute);max-width:75ch}
+</style>
+<section class="view" id="v-painel">
+ <div class="aviso" id="p-aviso" hidden></div>
+ <div class="wkcard" id="p-wk"></div>
+ <div class="top">
+  <div><h1 id="p-title">Painel do mês</h1><p id="p-sub"></p></div>
+  <label>Mês <select class="pick" id="p-mes"></select></label>
+ </div>
+ <div class="drafts" data-drafts></div>
+ <div class="kpis" id="p-kpis"></div>
+ <div class="kpis kpis2" id="p-kpis2"></div>
+ <div class="grid2">
+  <div class="card">
+   <h2>Horas por semana × HA da semana</h2><p class="note" style="margin:-6px 0 0">A HA é cumprida semanalmente (Portaria 226/2022, art. 6º).</p>
+   <div id="p-weeks"></div>
+  </div>
+  <div class="card">
+   <div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:12px"><h2 style="margin:0">Distribuição</h2>
+   <div class="seg" id="p-seg" role="group" aria-label="Agrupar por"><button data-k="tipo" aria-pressed="true">Tipo</button><button data-k="disc">Disciplina</button><button data-k="local">Local</button></div></div>
+   <div class="bars" id="p-bars"></div>
+  </div>
+ </div>
+ <div class="card" style="margin-top:32px"><h2>HA por disciplina no mês</h2><p class="note" id="p-dnote" style="margin:-4px 0 14px"></p><div class="bars" id="p-disc"></div></div>
+ <div class="card" style="margin-top:32px"><h2>Horas por mês em 2026</h2><div class="bars" id="p-months"></div></div>
+</section>
+
+<style>
+.form{max-width:780px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
+.fl{display:flex;flex-direction:column;gap:6px;font-size:14px;font-weight:500}
+.fl small{font-weight:400;color:var(--mute)}
+.fl.w3{grid-column:1/-1}
+.fl input,.fl select,.fl textarea{width:100%;font-weight:400}
+.total{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:16px 18px;background:var(--teal2);border-radius:10px}
+.total b{font:400 clamp(32px,6vw,48px)/1 "Libre Caslon Text",serif;color:var(--teal)}
+.total span{color:var(--mute);font-size:14px}
+.warn{grid-column:1/-1;color:var(--red);font-size:14px;margin:0}.warn:empty{display:none}
+.info{grid-column:1/-1;color:var(--amb);font-size:14px;margin:0}.info:empty{display:none}
+.acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:44px;padding:0 18px;border-radius:8px;border:1px solid var(--rule);background:var(--bg);cursor:pointer;font-weight:500}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.dng{color:var(--red)}.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.add{border-style:dashed;color:var(--teal);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 14px;align-items:center}
+.chips .lb{font-size:13px;color:var(--mute);margin-right:2px}
+.chip{min-height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--rule);background:var(--bg2);cursor:pointer;font-size:14px}
+.chip.mod{border-color:var(--teal);color:var(--teal);background:var(--bg)}
+.ativs{grid-column:1/-1;display:grid;gap:14px}
+.atv{border:1px solid var(--rule);border-radius:10px;padding:14px 16px 16px;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px}
+.atv legend{padding:0 6px;font-weight:600;font-size:14px}
+.atv .w2{grid-column:1/-1}
+.atv .ah{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between}
+.atv .ah .fl{flex-direction:row;align-items:center;gap:8px}.atv .ah input{width:96px}
+.al{color:var(--teal);font-weight:600;font-size:14px}
+.rm{min-height:40px;border:0;background:none;color:var(--red);cursor:pointer;font-size:14px;text-decoration:underline}
+.modbox{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;padding:12px;border:1px dashed var(--teal);border-radius:10px}
+.modbox[hidden]{display:none}.modbox input{flex:1 1 240px;min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 10px}
+.drafts{display:grid;gap:10px;margin-bottom:22px}.drafts:empty{display:none}
+.dr{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:12px 14px;border:2px solid var(--amb);border-radius:10px;background:var(--amb2)}
+.dr .dt{flex:1 1 220px}.dr .dt b{display:block}.dr .dt span{font-size:14px;color:var(--mute)}
+.dr .el{font:400 28px/1 "Libre Caslon Text",serif;color:var(--amb);margin-right:6px}
+@media(max-width:600px){.form{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.fl.d{grid-column:1/-1}.atv{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="view" id="v-lancar" hidden>
+ <div class="top"><div><h1 id="l-title">Novo lançamento</h1><p>Começando agora? Informe só o início e toque em <b>Salvar como rascunho</b>; ao terminar, encerre o rascunho e registre.</p></div></div>
+ <div class="drafts" data-drafts></div>
+ <div class="chips" id="l-mods"></div>
+ <div class="chips" id="l-chips"></div>
+ <form class="form" id="f" novalidate>
+  <label class="fl d">Data<input type="date" id="f-d" required></label>
+  <label class="fl">Início<input type="time" id="f-i" required step="300"></label>
+  <label class="fl">Término<input type="time" id="f-f" step="300"></label>
+  <div class="total" aria-live="polite"><b id="f-tot">0h00</b><span id="f-tot2">Informe início e término</span></div>
+  <p class="info" id="f-info"></p>
+  <p class="warn" id="f-warn"></p>
+  <label class="fl w3">Local<select id="f-local"></select></label>
+  <div class="ativs" id="f-ativs"></div>
+  <div class="acts"><button type="button" class="btn add" id="f-add">+ Adicionar outra atividade neste horário</button></div>
+  <datalist id="dl-desc"></datalist><datalist id="dl-res"></datalist>
+  <div class="acts"><button class="btn pri" type="submit" id="f-save">Salvar lançamento</button><button class="btn" type="button" id="f-again">Salvar e lançar outro</button><button class="btn" type="button" id="f-draft">Salvar como rascunho</button><button class="btn" type="button" id="f-mod">Salvar como modelo</button><button class="btn" type="button" id="f-cancel">Limpar</button></div>
+  <div class="modbox" id="f-modbox" hidden><input id="f-modnome" placeholder="Nome do modelo, ex.: Correção GP na escola" aria-label="Nome do modelo"><button type="button" class="btn pri" id="f-modok">Guardar modelo</button><button type="button" class="btn" id="f-modno">Cancelar</button></div>
+ </form>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filters input{min-height:44px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:0 12px;flex:1 1 200px}
+.filters select{flex:0 1 220px}
+@media(max-width:600px){.filters select{flex:1 1 100%}}
+.sum{font-size:14px;color:var(--mute);margin:0 0 10px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-weight:600;font-size:13px;color:var(--mute);border-bottom:2px solid var(--ink);padding:8px 8px;vertical-align:bottom}
+td{border-bottom:1px solid var(--rule);padding:9px 8px;vertical-align:top}
+td.r,th.r{text-align:right}
+tr.day td{background:var(--bg2);font-weight:600;font-size:13px;padding:6px 8px}
+.tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;font-weight:600;font-size:12px}
+.tag.fo{background:var(--amb2);color:var(--amb)}.tag.fe{background:var(--teal2);color:var(--teal)}.tag.lk{background:var(--bg);border:1px solid var(--rule);color:var(--mute)}
+.ia{display:flex;gap:4px;justify-content:flex-end;flex-wrap:wrap}
+.ia button{min-width:44px;min-height:36px;border:1px solid var(--rule);background:var(--bg);border-radius:6px;cursor:pointer;font-size:13px}
+.ia button:disabled{opacity:.4;cursor:not-allowed}
+.alist{margin:0;padding:0;list-style:none;display:grid;gap:6px}.alist li span{color:var(--mute)}
+.alist a{color:var(--teal);font-weight:600}
+.more{display:block;margin:16px auto 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px 10px 18px;border-radius:10px;display:flex;gap:14px;align-items:center;z-index:30;font-size:14px;max-width:calc(100vw - 32px)}
+.toast[hidden]{display:none}
+.toast button{background:none;border:0;color:inherit;font-weight:700;text-decoration:underline;min-height:36px;cursor:pointer}
+@media(max-width:899px){.toast{bottom:150px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--rule)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack tr.day{border:0;padding:0}.stack tr.day td{padding:6px 8px}.stack tr.day td::before{display:none}.ia{justify-content:flex-start}.stack tfoot td::before{color:inherit}}
+</style>
+<section class="view" id="v-registros" hidden>
+ <div class="top"><div><h1>Registros</h1><p>Todos os lançamentos, agrupados por dia.</p></div><button class="btn" id="r-csv">Copiar CSV</button></div>
+ <div class="filters">
+  <input type="search" id="r-q" placeholder="Buscar descrição, resultado…" aria-label="Buscar">
+  <select class="pick" id="r-mes" aria-label="Mês"></select>
+  <select class="pick" id="r-disc" aria-label="Disciplina"></select>
+  <select class="pick" id="r-tipo" aria-label="Tipo"></select>
+ </div>
+ <p class="sum" id="r-sum"></p>
+ <table class="stack"><thead><tr><th>Horário</th><th class="r">Total</th><th>Local</th><th>Atividades</th><th class="r">Ações</th></tr></thead><tbody id="r-body"></tbody></table>
+ <button class="btn more" id="r-more" hidden>Mostrar mais</button>
+</section>
+
+<style>
+.rz td input{width:76px;min-height:36px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:0 8px;text-align:right}
+.rz td input.man{border:2px solid var(--amb)}
+.rz tfoot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.rz .fc{font-size:12px;color:var(--mute);display:block}
+.rz td .btn{min-height:36px;padding:0 10px;font-size:13px}
+.log{margin:8px 0 0;padding-left:18px;font-size:14px;color:var(--mute)}
+</style>
+<section class="view" id="v-resumo" hidden>
+ <div class="top"><div><h1>Resumo mensal 2026</h1><p>Exigido pela legislação conforme vínculo e aulas atribuídas, proporcional aos dias letivos. Média semanal = realizado ÷ semanas letivas (dias letivos ÷ 5).</p></div></div>
+ <div class="scroll"><table class="rz stack"><thead><tr><th>Mês</th><th class="r">Lança&shy;mentos</th><th class="r">Dias letivos</th><th class="r">Fora do período (h)</th><th class="r">Realizado (h)</th><th class="r">Exigido (h)</th><th class="r">Na escola (h)</th><th class="r">Exigido na escola (h)</th><th class="r">Média semanal (h)</th><th class="r">Saldo (h)</th><th class="r">Semanas cumpridas</th><th>Fechamento</th></tr></thead><tbody id="z-body"></tbody><tfoot id="z-foot"></tfoot></table></div>
+ <p class="note">Na escola = lançamentos em locais marcados “na escola” (mínimo de 50% da HA). Semana cumprida = total e parte na escola atingidos naquela semana. Dias letivos vêm do calendário cadastrado em Configurações (ano letivo, férias, recessos e feriados). Fechar o mês bloqueia edições e registra a data; reabrir também fica registrado.</p>
+ <div class="card" style="margin-top:20px"><h2>Histórico de fechamentos</h2><ul class="log" id="z-log"></ul></div>
+</section>
+
+<style>
+.rel{overflow-x:auto;max-width:900px;background:#fff;color:#111;padding:28px 32px;border:1px solid var(--rule);border-radius:6px;font-size:14px}
+.rel h3{font:700 18px Inter,sans-serif;margin:18px 0 8px}
+.relbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px;align-items:center}
+@media print{.rel{border:0;padding:0;max-width:none}}
+@media(max-width:600px){.rel{padding:16px 12px}}
+</style>
+<section class="view" id="v-relatorio" hidden>
+ <div class="top noprint"><div><h1>Relatório mensal</h1><p>Para entregar à escola, com o cabeçalho oficial na primeira página.</p></div></div>
+ <div class="relbar noprint"><label>Mês <select class="pick" id="x-mes"></select></label><button class="btn pri" id="x-print">Imprimir / salvar PDF</button><button class="btn" id="x-copy">Copiar para Word / Google Docs</button></div>
+ <p class="note noprint" id="x-note"></p>
+ <div class="rel" id="x-doc"></div>
+</section>
+
+<style>
+.cfg{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 28px}
+.sec{border-top:1px solid var(--rule);padding-top:16px;margin-top:28px}
+.rows{display:grid;gap:10px;margin:14px 0 12px}
+.row{display:grid;gap:10px;align-items:end}
+.row.atr{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) minmax(0,1fr) minmax(0,.6fr) minmax(0,1fr) minmax(0,1fr) auto}
+.calcbox p{margin:0 0 6px}.calcbox p:last-child{margin:0}
+.matbox{margin-top:12px;padding:14px 16px;border:2px solid var(--teal);border-radius:12px}.matbox[hidden]{display:none}
+.matf{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px}
+.mt td,.mt th{padding:7px 8px}.mt td.r,.mt th.r{text-align:right}.mt .btn{min-height:36px;padding:0 12px;font-size:13px}.mt tr.on td{background:var(--teal2)}
+.mt .tp{font-size:12px;color:var(--mute)}
+.calcbox{margin-top:12px;padding:14px 16px;border-radius:10px;background:var(--teal2);font-size:15px}.calcbox .w{display:block;color:var(--red);margin-top:6px;font-size:14px}.calcbox .i{display:block;color:var(--mute);margin-top:6px;font-size:14px}
+.row.per{grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr) auto auto}
+.row.mo{grid-template-columns:minmax(0,1fr) auto}
+.row .chk{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px;white-space:nowrap}
+.row .chk input{width:20px;height:20px}
+@media(max-width:700px){.row.atr,.row.per{grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid var(--rule);border-radius:10px;padding:12px}.row.atr .fl:first-child,.row.per .fl:first-child{grid-column:1/-1}}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;align-items:start}
+.lst{display:grid;gap:6px;align-content:start;border:1px solid var(--rule);border-radius:10px;padding:6px 12px}.lst[open]{padding-bottom:12px}.lst h3{font-size:15px;margin:0 0 4px}
+.lst .it{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center}.lst .chk{font-size:12px;display:flex;gap:4px;align-items:center;white-space:nowrap;color:var(--mute)}.lst .chk input{width:18px;height:18px}
+.lst .it input{min-height:40px;border:1px solid var(--rule);border-radius:6px;background:var(--bg);padding:0 10px;font-size:15px}
+.lst .rm{min-height:40px;font-size:13px}
+.tot{font-weight:700;margin:4px 0 0}
+.hd{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:12px}
+.hd img{max-width:min(520px,100%);max-height:120px;border:1px solid var(--rule);border-radius:6px;background:#fff}
+#c-json{width:100%;min-height:110px;border:1px solid var(--rule);border-radius:8px;background:var(--bg);padding:10px;font:13px/1.4 ui-monospace,monospace;margin-top:10px}
+.cnf{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:12px;border:1px solid var(--red);border-radius:8px;margin-top:10px}
+.cnf[hidden]{display:none}
+details summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:36px;display:flex;align-items:center}
+.stickbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;display:flex;justify-content:flex-end;border-bottom:1px solid var(--rule)}
+@media(max-width:899px){.stickbar{position:static}}
+</style>
+<style>
+.regras{margin:0;padding-left:20px;display:grid;gap:10px;max-width:80ch}.regras li span{color:var(--mute);font-size:14px}
+.lcalc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 20px;max-width:780px}
+.lres{margin-top:14px;padding:16px 18px;border-radius:10px;background:var(--teal2);max-width:780px}.lres b.big{font:400 30px/1.1 "Libre Caslon Text",serif;color:var(--teal)}
+.lt td,.lt th{text-align:right}.lt td:first-child,.lt th:first-child{text-align:left}.lt td.dv{background:var(--amb2);color:var(--amb);font-weight:700}
+.lei p{margin:0 0 10px;max-width:80ch}.lei p.old{color:var(--mute);text-decoration:line-through;text-decoration-thickness:1px}.lei p.old::after{content:" (redação substituída)";text-decoration:none;display:inline-block;margin-left:4px;font-size:12px}
+.lei p.red{color:var(--mute);font-size:13px;margin-top:-6px}
+#v-lei details{border:1px solid var(--rule);border-radius:10px;padding:6px 14px;margin-bottom:10px}#v-lei details[open]{padding-bottom:14px}
+</style>
+<section class="view" id="v-lei" hidden>
+ <div class="top"><div><h1>Legislação da hora-atividade</h1><p>Rede pública estadual de Santa Catarina: regras aplicadas pelo sistema, calculadora, tabelas e textos para consulta.</p></div></div>
+ <div class="card"><h2>Como o sistema calcula</h2><ol class="regras" id="lei-regras"></ol></div>
+ <div class="card" style="margin-top:28px"><h2>Calculadora</h2>
+  <div class="lcalc"><label class="fl">Vínculo<select id="lc-v"><option value="act">ACT</option><option value="efetivo">Efetivo</option></select></label><label class="fl" id="lc-jb">Jornada do cargo<select id="lc-j"><option value="10">10 horas</option><option value="20">20 horas</option><option value="30">30 horas</option><option value="40" selected>40 horas</option></select></label><label class="fl">Aulas por semana<input type="number" id="lc-a" min="0" max="40" value="32"></label></div>
+  <div class="lres" id="lc-r"></div></div>
+ <div class="card" style="margin-top:28px"><h2>Tabela do professor ACT — Anexo II</h2><p class="note" style="margin-top:0">Composição da hora-atividade conforme a jornada do professor admitido em caráter temporário. Células em laranja divergem da própria regra da tabela (75 min de jornada e 25 min de HA por aula); o sistema usa a regra.</p><div class="scroll"><table class="lt" id="lei-act"></table></div></div>
+ <div class="card" style="margin-top:28px"><h2>Tabelas de hora-atividade 2025</h2><p class="note" style="margin-top:0">ACT e efetivo, com a parte a cumprir na escola. Para o efetivo, a parte na escola diminui 45 min por aula acima do mínimo.</p>
+  <details><summary>Tabela ACT (2025)</summary><div class="scroll"><table class="lt" id="lei-act25"></table></div></details>
+  <details open><summary>Tabela efetivo (2025)</summary><div class="scroll"><table class="lt" id="lei-ef"></table></div></details></div>
+ <div class="card" style="margin-top:28px"><h2>Matrizes curriculares</h2><p class="note" style="margin-top:0">Cursos técnicos do CEDUP Hermann Hering (SISGESC). Disciplinas, carga horária e aulas semanais por etapa.</p>
+  <label class="fl" style="max-width:520px">Curso<select id="lm-cur"></select></label><p class="note" id="lm-info" style="margin:10px 0"></p><div id="lm-tabs"></div></div>
+ <div class="card" style="margin-top:28px"><h2>Textos</h2>
+  <details><summary>Portaria SED nº 3247, de 22/11/2024 (efeitos a partir de 01/02/2025)</summary><div class="lei" id="lei-3247"></div></details>
+  <details><summary>Portaria SED nº 226, de 03/02/2022 (consolidada com a Portaria nº 1.671/2022)</summary><div class="lei" id="lei-226"></div></details>
+  <p class="note">Transcrição dos documentos enviados pelo professor (Diário Oficial de SC e tabelas da SED). Em caso de dúvida, vale o texto publicado no Diário Oficial.</p></div>
+</section>
+
+<section class="view" id="v-config" hidden>
+ <div class="top"><div><h1>Configurações</h1><p>Professor, HA por disciplina, calendário letivo, modelos e listas.</p></div></div>
+ <div class="stickbar" style="gap:10px;flex-wrap:wrap"><span class="note" id="c-conta" style="margin-right:auto;align-self:center"></span><button class="btn" id="c-sair">Sair</button><button class="btn pri" id="c-save">Salvar configurações</button></div>
+
+ <div class="cfg" style="margin-top:18px"><label class="fl">Professor(a)<input id="c-prof" placeholder="Nome que sai no relatório"></label></div>
+ <div class="hd"><span class="fl" style="font-weight:500">Cabeçalho do relatório (imagem oficial)</span><img id="c-headimg" alt="Cabeçalho atual" hidden><label class="btn" style="display:inline-flex;align-items:center">Escolher imagem<input type="file" id="c-head" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn dng" id="c-headrm" hidden>Remover</button></div>
+
+ <div class="sec">
+  <h2>Vínculo, jornada e aulas</h2>
+  <p class="note" style="margin-top:0">A HA segue as Portarias SED nº 226/2022 e nº 3247/2024 (veja <a href="#lei">Legislação</a>): 1/3 da jornada em hora-relógio, com no mínimo 50% na unidade escolar. O vínculo é escolhido em cada linha de aulas, porque o professor pode atuar como efetivo em umas disciplinas e como ACT em outras: as aulas de ACT geram 25 min de HA cada; as de efetivo seguem a jornada do cargo.</p>
+  <div class="cfg"><label class="fl" id="c-jorbox">Jornada do cargo efetivo<select id="c-jor"><option value="10">10 horas</option><option value="20">20 horas</option><option value="30">30 horas</option><option value="40">40 horas</option></select></label></div>
+  <h3 style="font-size:16px;margin:20px 0 0">Aulas atribuídas</h3>
+  <p class="note" style="margin:4px 0 0">Uma linha por disciplina (ou turma), com o vínculo, as aulas semanais e o período em que vale; datas em branco valem o ano todo. Se as aulas mudarem no 2º semestre, encerre a linha e crie outra.</p>
+  <div class="rows" id="c-atr"></div>
+  <div class="acts" style="margin-top:4px"><button type="button" class="btn pri" id="c-matopen">+ Adicionar da matriz curricular</button><button type="button" class="btn add" id="c-addatr">+ Adicionar manualmente</button></div>
+  <div class="matbox" id="c-matbox" hidden>
+   <div class="matf"><label class="fl">Curso<select id="m-cur"></select></label><label class="fl">Etapa<select id="m-et"></select></label><label class="fl">Vale para<select id="m-vig"></select></label><label class="fl">Vínculo<select id="m-vin"><option value="efetivo">Efetivo</option><option value="act">ACT</option></select></label><label class="fl">Turma <small>(opcional)</small><input id="m-tur" placeholder="ex.: 201"></label></div>
+   <p class="note" id="m-info" style="margin:10px 0"></p>
+   <div class="scroll"><table class="mt" id="m-tab"></table></div>
+   <div class="acts" style="margin-top:10px"><button type="button" class="btn" id="c-matclose">Fechar</button></div>
+  </div>
+  <div class="calcbox" id="c-atrtot"></div>
+  <details style="margin-top:8px"><summary>HA padrão (só enquanto não houver aulas cadastradas)</summary><label class="fl" style="max-width:260px;margin-top:8px">HA padrão (h por semana)<input type="number" id="c-reg" min="0" step="0.5"></label></details>
+ </div>
+
+ <div class="sec">
+  <h2>Calendário letivo 2026</h2>
+  <p class="note" style="margin-top:0">Dias fora do ano letivo e dentro dos períodos abaixo não têm HA exigida. Em férias e recessos as horas lançadas não entram nos cálculos; em feriados, marque “horas contam” para que um trabalho feito no feriado ainda conte.</p>
+  <div class="cfg"><label class="fl">Início do ano letivo<input type="date" id="c-ini"></label><label class="fl">Término do ano letivo<input type="date" id="c-fim"></label></div>
+  <details id="c-perbox"><summary id="c-persum">Férias, recessos e feriados</summary><div class="rows" id="c-per"></div></details>
+  <button type="button" class="btn add" id="c-addper">+ Adicionar férias, recesso ou feriado</button>
+ </div>
+
+ <div class="sec">
+  <h2>Modelos de lançamento</h2>
+  <p class="note" style="margin-top:0">Aparecem como atalhos em Lançar. Para criar um, preencha um lançamento e toque em “Salvar como modelo”.</p>
+  <div class="rows" id="c-mods"></div>
+ </div>
+
+ <div class="sec">
+  <h2>Listas dos campos</h2>
+  <p class="note" style="margin-top:0">Corrigir o texto de um item atualiza também os lançamentos, modelos e disciplinas que já o usam. Em Locais, marque os que ficam <b>na escola</b> (contam para os 50% na unidade escolar); em Tipos, marque os que são <b>planejamento integrado</b>.</p>
+  <div class="lists" id="c-lists"></div>
+ </div>
+
+ <div class="sec" id="c-usrsec" hidden>
+  <h2>Usuários do sistema</h2>
+  <p class="note" style="margin-top:0">Você é o administrador. Quem entrar com Google aparece aqui e só acessa o sistema depois de aprovado. Cada professor vê apenas os próprios dados.</p>
+  <div class="scroll"><table class="mt" id="c-usr"></table></div>
+ </div>
+
+ <div class="sec">
+  <h2>Importar e cópia de segurança</h2>
+  <p class="note" style="margin-top:0">Para trazer o que você lançou no protótipo: abra o protótipo, toque em “Copiar backup (JSON)”, cole aqui embaixo e toque em “Restaurar do texto colado”. Ou carregue os 96 lançamentos da planilha 2026.</p>
+  <div class="acts"><button class="btn" id="c-copy">Copiar backup (JSON)</button><button class="btn" id="c-rest">Restaurar do texto colado</button><button class="btn dng" id="c-reset">Carregar lançamentos da planilha 2026</button></div>
+  <div class="cnf" id="c-cnf" hidden><span>Isso substitui todos os lançamentos atuais pelos 96 da planilha.</span><button class="btn dng" id="c-yes">Substituir</button><button class="btn" id="c-no">Cancelar</button></div>
+  <textarea id="c-json" placeholder="Cole aqui um backup JSON" aria-label="Backup JSON"></textarea>
+ </div>
+</section>
+</main>
+</div>
+<div class="toast" id="toast" hidden role="status"><span id="t-msg"></span><button id="t-undo" hidden>Desfazer</button></div>
+
+<script>
+{
+const SEED=[["2026-02-02", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-02", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-03", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-03", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-04", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-04", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-05", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-05", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-06", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-06", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-09", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-09", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-10", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-10", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-11", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-11", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-12", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-12", "13:00", "17:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-13", "07:30", "12:00", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-13", "13:00", "15:30", "Formação pedagógica", "Formação pedagógica", "Formação pedagógica", "Auditório da Escola", "Formação pedagógica"], ["2026-02-19", "07:30", "08:15", "GESTÃO DE PESSOAS", "Atendimento a alunos", "Início do ano letivo de 2026", "Sala dos Professores", "Início do ano letivo de 2026"], ["2026-02-19", "13:00", "17:00", "ADMF/CONAV/CONTINT/GP", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-19", "18:30", "22:00", "ADMF/CONAV/CONTINT/GP", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-20", "07:30", "08:15", "ADMF/CONAV/CONTINT/GP", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-20", "13:00", "17:00", "ADMF/CONAV/CONTINT/GP", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-20", "18:30", "22:00", "ADMF/CONAV/CONTINT/GP", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-24", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Organização de material para impressão", "Sala dos Professores", "Projeto estruturado e salvo em Drive"], ["2026-02-25", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Organização de material para impressão", "Sala dos Professores", "Projeto estruturado e salvo em Drive"], ["2026-02-26", "13:00", "17:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-26", "18:30", "19:30", "ADMINISTRAÇÃO FINANCEIRA", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-26", "19:30", "20:30", "CONTABILIDADE INTERMEDIÁRIA", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-26", "20:30", "21:30", "CONTABILIDADE AVANÇADA", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-27", "07:30", "11:30", "GESTÃO DE PESSOAS", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-27", "13:00", "17:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-27", "18:30", "19:30", "ADMINISTRAÇÃO FINANCEIRA", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-27", "19:30", "20:30", "CONTABILIDADE AVANÇADA", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-02-27", "20:30", "21:30", "CONTABILIDADE INTERMEDIÁRIA", "Organização de material didático", "Organização de material para impressão", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-03-02", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Sala dos Professores", "Material publicado no Classroom"], ["2026-03-03", "07:30", "08:45", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Sala dos Professores", "Material publicado no Classroom"], ["2026-03-03", "13:45", "17:00", "ADMF/CONAV/CONTINT/GP", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-03-04", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Sala dos Professores", "Projeto estruturado e salvo em Drive"], ["2026-03-05", "07:30", "08:45", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Sala dos Professores", "Material publicado no Classroom"], ["2026-03-05", "13:45", "17:00", "ADMF/CONAV/CONTINT/GP", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-05", "18:30", "21:45", "ADMF/CONAV/CONTINT", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-06", "07:30", "11:30", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Sala dos Professores", "Material publicado no Classroom"], ["2026-03-06", "13:45", "17:00", "ADMF/CONAV/CONTINT/GP", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-03-06", "18:30", "21:45", "ADMF/CONAV/CONTINT", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Projeto estruturado e salvo em Drive"], ["2026-03-09", "07:30", "08:15", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Sala dos Professores", "Material publicado no Classroom"], ["2026-03-10", "08:00", "09:00", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Sala dos Professores", "Material publicado no Classroom"], ["2026-03-10", "13:45", "17:00", "ADMF/CONAV/CONTINT", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-11", "07:30", "08:15", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Sala dos Professores", "Material publicado no Classroom"], ["2026-03-12", "08:00", "09:00", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-12", "13:45", "17:00", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-12", "18:30", "21:45", "ADMF/CONAV/CONTINT", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-13", "07:30", "11:30", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-13", "13:45", "17:00", "ADMF/CONAV/CONTINT", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-13", "18:30", "21:45", "ADMF/CONAV/CONTINT", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-16", "07:30", "08:15", "GESTÃO DE PESSOAS", "Projeto Desafio Liga Jovem - Sebrae", "Planejamento de projeto interdisciplinar", "Sala dos Professores", "Projeto Desafio Liga Jovem - Sebrae"], ["2026-03-17", "07:30", "09:00", "GESTÃO DE PESSOAS", "Projeto Desafio Liga Jovem - Sebrae", "Planejamento de projeto interdisciplinar", "Sala dos Professores", "Projeto Desafio Liga Jovem - Sebrae"], ["2026-03-18", "07:30", "08:15", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-18", "13:15", "13:45", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-19", "07:30", "09:00", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-19", "13:45", "17:00", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Casa (atividade extraclasse)", "Correção de prova / atividade avaliativa"], ["2026-03-19", "18:30", "21:45", "ADMF/CONAV/CONTINT", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-20", "07:30", "11:30", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-23", "07:30", "08:15", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-23", "13:00", "17:00", "PARADA PEDAGÓGICA", "PARADA PEDAGÓGICA", "PARADA PEDAGÓGICA", "Auditório da Escola", "PARADA PEDAGÓGICA"], ["2026-03-24", "07:30", "11:30", "PARADA PEDAGÓGICA", "PARADA PEDAGÓGICA", "PARADA PEDAGÓGICA", "Auditório da Escola", "PARADA PEDAGÓGICA"], ["2026-03-24", "13:00", "17:00", "ADMF/CONAV/CONTINT", "Correção de avaliações", "Correção e lançamento de notas no Classroom", "Casa (atividade extraclasse)", "Material publicado no Classroom"], ["2026-03-25", "07:30", "08:15", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-26", "07:30", "08:45", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-30", "07:30", "08:45", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-03-31", "07:30", "09:00", "GESTÃO DE PESSOAS", "Correção de avaliações", "Correção de prova / atividade avaliativa", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-04-06", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Construção de instrumento avaliativo", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-04-07", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Construção de instrumento avaliativo", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-04-08", "07:30", "09:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Construção de instrumento avaliativo", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-04-09", "07:30", "09:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Construção de instrumento avaliativo", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-04-09", "13:00", "17:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Construção de instrumento avaliativo", "Casa (atividade extraclasse)", "Correção de prova / atividade avaliativa"], ["2026-04-09", "18:30", "21:45", "ADMF/CONAV/CONTINT/GP", "Organização de material didático", "Construção de instrumento avaliativo", "Casa (atividade extraclasse)", "Correção de prova / atividade avaliativa"], ["2026-04-10", "07:30", "09:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Construção de instrumento avaliativo", "Sala dos Professores", "Correção de prova / atividade avaliativa"], ["2026-04-10", "13:00", "17:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Construção de instrumento avaliativo", "Casa (atividade extraclasse)", "Correção de prova / atividade avaliativa"], ["2026-04-10", "18:30", "21:45", "ADMF/CONAV/CONTINT/GP", "Organização de material didático", "Construção de instrumento avaliativo", "Casa (atividade extraclasse)", "Correção de prova / atividade avaliativa"], ["2026-04-13", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Laboratório / Maker Space", "Produção finalizada e salva em PDF"], ["2026-04-14", "07:30", "09:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Laboratório / Maker Space", "Produção finalizada e salva em PDF"], ["2026-04-14", "13:00", "17:00", "GESTÃO DE PESSOAS", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Produção finalizada e salva em PDF"], ["2026-04-15", "07:30", "08:15", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Laboratório / Maker Space", "Produção finalizada e salva em PDF"], ["2026-04-16", "07:30", "09:00", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Laboratório / Maker Space", "Produção finalizada e salva em PDF"], ["2026-04-16", "13:00", "17:00", "GESTÃO DE PESSOAS", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Produção finalizada e salva em PDF"], ["2026-04-16", "18:30", "21:45", "ADMF/CONAV/CONTINT/GP", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Produção finalizada e salva em PDF"], ["2026-04-17", "07:30", "11:30", "GESTÃO DE PESSOAS", "Organização de material didático", "Produção de material digital (PDF, vídeo, slide)", "Laboratório / Maker Space", "Produção finalizada e salva em PDF"], ["2026-04-17", "13:00", "17:00", "GESTÃO DE PESSOAS", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Produção finalizada e salva em PDF"], ["2026-04-17", "18:30", "21:45", "ADMF/CONAV/CONTINT/GP", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Casa (atividade extraclasse)", "Produção finalizada e salva em PDF"], ["2026-04-22", "07:30", "08:15", "GESTÃO DE PESSOAS", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Sala dos Professores", "Produção finalizada e salva em PDF"], ["2026-04-23", "07:30", "09:00", "GESTÃO DE PESSOAS", "Produção de conteúdo digital", "Produção de material digital (PDF, vídeo, slide)", "Sala dos Professores", "Produção finalizada e salva em PDF"], ["2026-04-24", "07:03", "11:30", "GESTÃO DE PESSOAS", "Projeto Desafio Liga Jovem - Sebrae", "Planejamento de projeto interdisciplinar", "Sala dos Professores", "Projeto Desafio Liga Jovem - Sebrae"], ["2026-04-24", "13:00", "16:00", "GESTÃO DE PESSOAS", "Projeto Desafio Liga Jovem - Sebrae", "Planejamento de projeto interdisciplinar", "Sala dos Professores", "Projeto Desafio Liga Jovem - Sebrae"]], CFG0={"tipos": ["Atendimento a alunos", "Atendimento a pais", "Correção de avaliações", "Formação continuada", "Formação pedagógica", "Organização administrativa", "Organização de material didático", "Planejamento", "Produção de conteúdo digital", "Projeto Olitef", "Reunião pedagógica", "Projeto Desafio Liga Jovem - Sebrae"], "locais": ["Auditório da Escola", "Casa (atividade extraclasse)", "Laboratório / Maker Space", "Online – Classroom", "Reunião externa", "Sala de Aula", "Sala dos Professores", "STP"], "disciplinas": ["ADMF/CONAV/CONTINT/GP", "ADMINISTRAÇÃO FINANCEIRA", "CONTABILIDADE AVANÇADA", "CONTABILIDADE INTERMEDIÁRIA", "Formação pedagógica", "GESTÃO DE PESSOAS", "Projeto Olitef", "ADMF/CONAV/CONTINT", "Projeto Desafio Liga Jovem - Sebrae"], "descricoes": ["Análise de desempenho da turma", "Atendimento ao aluno Olitef", "Atendimento individualizado (aluno NEE)", "Atendimento pedagógico individual", "Atualização de conteúdo na plataforma Classroom", "Atualização do planejamento anual", "Construção de instrumento avaliativo", "Correção e lançamento de notas no Classroom", "Elaboração de plano de aula", "Elaboração de rubrica de avaliação", "Estruturação de sequência didática", "Formação pedagógica", "Início do ano letivo de 2026", "Organização de documentação para STP", "Organização de material para impressão", "Organização de portfólio avaliativo", "Participação em reunião pedagógica", "Planejamento de projeto interdisciplinar", "Produção de artigo / material acadêmico", "Produção de material digital (PDF, vídeo, slide)", "Produção de material Projeto Olitef", "Correção de prova / atividade avaliativa", "Revisão do PPP / documentação institucional", "Simulado Olitef"], "resultados": ["Ata de reunião registrada", "Atendimento ao aluno Olitef", "Atendimento registrado em diário", "Atividade adaptada concluída", "Avaliação impressa e protocolada no STP", "Documento enviado por e-mail institucional", "Documento protocolado na secretaria", "Formação pedagógica", "Material entregue aos alunos", "Material publicado no Classroom", "Notas lançadas no sistema", "Plano de aula concluído", "Produção de material Projeto Olitef", "Produção finalizada e salva em PDF", "Projeto estruturado e salvo em Drive", "Registro arquivado digitalmente", "Relatório pedagógico concluído", "Rubrica estruturada", "Simulado Olitef", "Projeto Desafio Liga Jovem - Sebrae", "Correção de prova / atividade avaliativa"]}, LEG={"actAnexo": [[2, "2h30", 150, 50, 25, 25], [3, "3h45", 225, 75, 37.5, 37.5], [4, "5h", 300, 100, 50, 50], [5, "6h15", 315, 105, 52.5, 52.5], [6, "7h30", 450, 150, 75, 75], [7, "8h45", 525, 175, 87.5, 87.5], [8, "10h", 600, 200, 100, 100], [9, "11h15", 675, 225, 112.5, 112.5], [10, "12h30", 750, 250, 125, 125], [11, "13h45", 825, 275, 137.5, 137.5], [12, "15h", 900, 300, 150, 150], [13, "16h15", 975, 325, 162.5, 162.5], [14, "17h30", 1050, 350, 175, 175], [15, "18h45", 1125, 375, 187.5, 187.5], [16, "20h", 1200, 400, 200, 200], [17, "21h15", 1275, 425, 212.5, 212.5], [18, "22h30", 1350, 450, 225, 225], [19, "23h45", 1425, 475, 237.5, 237.5], [20, "25h", 1500, 500, 250, 250], [21, "26h15", 1575, 525, 262.5, 262.5], [22, "27h30", 1650, 550, 275, 275], [23, "28h45", 1725, 575, 287.5, 287.5], [24, "30h", 1800, 600, 300, 300], [25, "31h15", 1875, 625, 312.5, 312.5], [26, "32h30", 1950, 650, 325, 325], [27, "33h45", 2025, 675, 337.5, 337.5], [28, "35h", 2100, 700, 350, 350], [29, "36h15", 2175, 725, 362.5, 362.5], [30, "37h30", 2250, 750, 375, 375], [31, "38h45", 2325, 775, 387.5, 387.5], [32, "40h", 2400, 800, 400, 400]], "act25": [[2, 50, 25, "25 MIN", "25 MIN"], [3, 75, 37.5, "38 MIN", "38 MIN"], [4, 100, 50, "50 MIN", "1 AULA E 5 MIN"], [5, 105, 52.5, "53 MIN", "1 AULA E 8 MIN"], [6, 150, 75, "1H15", "1 AULA E 30 MIN"], [7, 175, 87.5, "1H27", "1 AULA E 42 MIN"], [8, 200, 100, "1H40", "2 AULAS E 10 MIN"], [9, 225, 112.5, "1H52", "2 AULAS E 22 MIN"], [10, 250, 125, "2H05", "2 AULAS E 35 MIN"], [11, 275, 137.5, "2H17", "3 AULAS E 2 MIN"], [12, 300, 150, "2H30", "3 AULAS E 15 MIN"], [13, 325, 162.5, "2H42", "3 AULAS E 27 MIN"], [14, 350, 175, "2H55", "3 AULAS E 40 MIN"], [15, 375, 187.5, "3H07", "4 AULAS E 8 MIN"], [16, 400, 200, "3H20", "4 AULAS E 20 MIN"], [17, 425, 212.5, "3H32", "4 AULAS E 33 MIN"], [18, 450, 225, "3H45", "5 AULAS"], [19, 475, 237.5, "3H57", "5 AULAS E 12 MIN"], [20, 500, 250, "4H10", "5 AULAS E 25 MIN"], [21, 525, 262.5, "4H22", "5 AULAS E 37 MIN"], [22, 550, 275, "4H35", "6 AULAS E 5 MIN"], [23, 575, 278.5, "4H38", "6 AULAS E 8 MIN"], [24, 600, 300, "5H", "6 AULAS E 30 MIN"], [25, 625, 312, "5H12", "6 AULAS E 42 MIN"], [26, 650, 325, "5H25", "7 AULAS E 10 MIN"], [27, 675, 337.5, "5H37", "7 AULAS E 22 MIN"], [28, 700, 350, "5H50", "7 AULAS E 35 MIN"], [29, 725, 362.5, "6H02", "8 AULAS E 2 MIN"], [30, 750, 375, "6H14", "8 AULAS E 15 MIN"], [31, 775, 387.5, "6H27", "8 AULAS E 27 MIN"], [32, 800, 400, "6H40", "8 AULAS E 40 MIN"]], "ef": [[10, 8, 200, 100, "1H 40M", "2 AULAS E 10 MIN"], [10, 9, 200, 95, "1H 35M", "2 AULAS E 5 MIN"], [10, 10, 200, 50, "50 M", "1 AULA E 5 MIN"], [20, 16, 400, 200, "3H 20M", "4 AULAS E 20 MIN"], [20, 17, 400, 200, "3H 20M", "4 AULAS E 20 MIN"], [20, 18, 400, 190, "3H 10M", "4 AULAS E 10 MIN"], [20, 19, 400, 145, "2H 25M", "3 AULAS E 10 MIN"], [20, 20, 400, 100, "1H 40M", "2 AULAS E 10 MIN"], [30, 24, 600, 300, "5H", "6 AULAS E 30 MIN"], [30, 25, 600, 300, "5H", "6 AULAS E 30 MIN"], [30, 26, 600, 300, "5H", "6 AULAS E 30 MIN"], [30, 27, 600, 285, "4H 45M", "6 AULAS E 15 MIN"], [30, 28, 600, 240, "4H", "5 AULAS E 15 MIN"], [30, 29, 600, 195, "3H 15M", "4 AULAS E 15 MIN"], [30, 30, 600, 150, "2H 30M", "3 AULAS E 15 MIN"], [40, 32, 800, 400, "6H 40M", "8 AULAS E 40 MIN"], [40, 33, 800, 400, "6H 40M", "8 AULAS E 40 MIN"], [40, 34, 800, 400, "6H 40M", "8 AULAS E 40 MIN"], [40, 35, 800, 400, "6H 40M", "8 AULAS E 40 MIN"], [40, 36, 800, 380, "6H 20M", "8 AULAS E 20 MIN"], [40, 37, 800, 335, "5H 35M", "7 AULAS E 20 MIN"], [40, 38, 800, 290, "4H 50M", "6 AULAS E 20 MIN"], [40, 39, 800, 245, "4H 05M", "5 AULAS E 20 MIN"], [40, 40, 800, 200, "3H 20M", "4 AULAS E 20 MIN"]], "p3247": ["PORTARIA N° 3247 de 22/11/2024", "O SECRETÁRIO DE ESTADO DA EDUCAÇÃO, no uso das atribuições e objetivando a melhoria da qualidade de ensino, orienta sobre o cumprimento da hora-atividade do ocupante do cargo de Professor, em atuação nos Anos Iniciais e Finais do Ensino Fundamental e no Ensino Médio, nas escolas da rede pública estadual. SED 186056/2024.", "Art. 1º A jornada semanal de trabalho do titular do cargo de Professor no exercício docente será composta observando-se o limite máximo de 2/3 (dois terços) da carga horária para o desempenho de atividades de interação com os educandos e de 1/3 (um terço) para atividades complementares à docência, sem interação com os educandos, denominada hora-atividade.", "§1º O cumprimento da determinação legal de 50% (cinquenta por cento) da hora-atividade na unidade escolar, nos termos do art. 19, §2º, da Lei Complementar nº 668/2015, deverá ocorrer conforme as condições estruturais e pedagógicas de cada escola, por deliberação autônoma do seu Gestor.", "§2º É de responsabilidade do Gestor organizar a hora-atividade na unidade escolar, bem como acompanhar e avaliar o seu", "cumprimento.", "Art. 2° Para o titular do cargo de Professor com efetivo exercício de docência no componente curricular de Anos Iniciais do Ensino Fundamental (LLL-0001), às jornadas de trabalho de 20 (vinte) e 40 (quarenta) horas semanais serão concedidas, respectivamente, 6,75 horas e 13,5 horas, correspondentes a 1/3 (um terço) das referidas jornadas, para o desenvolvimento de atividades sem interação com os educandos.", "Parágrafo único. Serão incluídos na matriz curricular dos Anos Iniciais do Ensino Fundamental os seguintes componentes curriculares, ministrados por professores com habilitação específica:", "I- 1 (uma) aula semanal de Ensino Religioso;", "II- 2 (duas) aulas semanais de Língua Estrangeira - Inglês;", "III- 1 (uma) aula semanal de Arte.", "Art. 3º À hora-atividade do Professor do componente curricular de Anos Iniciais do Ensino Fundamental (LLL-0001) será cumprida durante as aulas de Arte, Educação Física, Ensino Religioso e Língua Estrangeira - Inglês.", "Art. 4º Para o titular do cargo de Professor com efetivo exercício da atividade de docência nos Anos Finais do Ensino Fundamental e no Ensino Médio, as jornadas de trabalho de 10 (dez), 20 (vinte), 30 (trinta) e 40 (quarenta) horas semanais", "serão compostas, respectivamente, pelo número mínimo de 8 (oito), 16 (dezesseis), 24 (vinte e quatro) e 32 (trinta e duas) aulas.", "Art. 5º O ocupante do cargo de Professor deverá participar presencialmente de reuniões, do Conselho de Classe ou de atividades de planejamento, sempre que convocado pelo Gestor Escolar, mesmo que em período destinado à hora-atividade, nos termos desta Portaria.", "Parágrafo único. O não cumprimento ao que trata o caput deste artigo implicará no registro de faltas justificadas ou injustificadas, conforme o caso.", "Art. 6º Os servidores ocupantes de cargos que não exercem a docência, Assistente de Educação, Assistente Técnico- Pedagógico, Especialista em Assuntos Educacionais, bem como o Professor Readaptado, deverão cumprir a carga horária integralmente na unidade escolar, não podendo exceder a dois períodos diários, conforme a necessidade e os turnos de funcionamento da escola.", "Art. 7º Para o controle do registro de frequência serão validados apenas os períodos que o servidor cumprir presencialmente na unidade escolar, nas atividades de rotina ou em razão de convocação, nos termos desta Portaria.", "Art. 8º Esta Portaria entra em vigor na data de sua publicação, com efeitos a contar de 1º de fevereiro de 2025, revogando a Portaria N° 257 de 02/02/2024.", "ARISTIDES CIMADON", "Secretário de Estado da Educação"], "p226": [{"t": "PORTARIA Nº 226, de 03/02/2022.", "old": false}, {"t": "(Consolidada com as alterações feitas pela Portaria nº 1.671, de 11/07/2022)", "old": false}, {"t": "Estabelece critérios e procedimentos para organização e cumprimento da hora-atividade prevista na Lei Complementar nº 668/2015, na Lei nº 16.861/2015 e no Decreto nº 1.659/2021.", "old": false}, {"t": "O SECRETÁRIO DE ESTADO DA EDUCAÇÃO, no uso de suas atribuições que lhe são conferidas pelo inciso III do parágrafo único do Art. 74 da Constituição do Estado de Santa Catarina, pela Lei Complementar nº 741, de 12 de junho de 2019 (Art. 106, § 2º, inciso I),", "old": false}, {"t": "RESOLVE:", "old": false}, {"t": "Art. 1º Estabelecer critérios e procedimentos para a organização e cumprimento da hora-atividade, destinada ao servidor ocupante do cargo de Professor, do Grupo Ocupacional de Docência, do Quadro do Magistério Público Estadual, no efetivo exercício da docência nas unidades escolares.", "old": false}, {"t": "§1º Aplicam-se os critérios e procedimentos aqui estabelecidos também ao Professor Admitido em Caráter Temporário/ACT, com contrato disciplinado pela Lei nº 16.861/2015.", "old": false}, {"t": "§2º Para a composição do tempo destinado à hora-atividade do Professor Admitido em Caráter Temporário/ACT será considerado o constante no Anexo Único da Lei nº 16.861/2015.", "old": false}, {"t": "Art. 2º A hora-atividade consiste no período destinado à execução das atividades complementares à docência, que não impliquem em interação com os educandos, tais como ações de estudo, planejamento, acompanhamento e avaliação da prática pedagógica, bem como ao aperfeiçoamento profissional.", "old": false}, {"t": "Art. 3º A carga horária da hora-atividade corresponde a 1/3 (um terço) da jornada de trabalho total de atuação do docente, conforme estabelecida pelos artigos 18 e 20 da Lei Complementar nº 668/2015 e pelos artigos 7º e 8º da Lei nº 16.861/2015.", "old": false}, {"t": "§1º Para efeito de cálculo da hora-atividade deve-se considerar a jornada de trabalho do cargo de professor em hora-relógio (60 minutos), tal como ilustra o Anexo I, para cômputo dos professores efetivos, e o Anexo II, para os professores admitidos em caráter temporário/ACT.", "old": false}, {"t": "§2º É obrigatório o cumprimento de, no mínimo, 50% (cinquenta por cento) da carga horária da hora-atividade na unidade escolar, a ser realizada durante o expediente da jornada de trabalho, no respectivo turno de atuação.", "old": true}, {"t": "§2º É obrigatório o cumprimento de, no mínimo, 50% (cinquenta por cento) da carga horária da hora-atividade na unidade escolar.", "old": false}, {"t": "(Redação alterada pela Portaria nº 1.671, de 11/07/2022).", "old": false}, {"t": "§3º É autorizado o cumprimento do restante da hora-atividade fora do âmbito da unidade escolar, desde que em período coincidente com o expediente da jornada de trabalho.", "old": true}, {"t": "§3º É autorizado o cumprimento do restante da hora-atividade fora do âmbito da unidade escolar, em período coincidente com o expediente da jornada de trabalho. (Redação alterada pela Portaria nº 1.671, de 11/07/2022).", "old": false}, {"t": "§4º Fica o Gestor Escolar autorizado a solicitar, a qualquer tempo, a presença do Professor na escola, mesmo que no período destinado ao cumprimento da hora-atividade fora da unidade escolar, desde que em horário de expediente da jornada de trabalho para o qual foi contratado.", "old": true}, {"t": "§4º Ao Gestor Escolar compete a organização dos horários e a garantia do cumprimento da hora-atividade no âmbito da unidade escolar.", "old": false}, {"t": "(Redação alterada pela Portaria nº 1.671, de 11/07/2022).", "old": false}, {"t": "Art. 4º O Professor que ministrar aulas complementares terá redução proporcional do quantitativo de hora-atividade correspondente à parte a ser cumprida fora da unidade escolar.", "old": true}, {"t": "Art. 4º O Professor que ministrar aulas complementares terá redução proporcional do quantitativo de hora-atividade, resguardado o tempo previsto para encontros de planejamento integrado.", "old": false}, {"t": "(Redação alterada pela Portaria nº 1.671, de 11/07/2022).", "old": false}, {"t": "Art. 5º O Professor que atuar em mais de uma unidade escolar cumprirá a hora-atividade de forma proporcional à sua jornada de trabalho em cada uma delas.", "old": true}, {"t": "Art. 5º O Professor que atuar em mais de uma unidade escolar poderá cumprir a hora-atividade de forma proporcional à sua jornada de trabalho total em apenas uma das referidas unidades; preferencialmente na que contar com o maior número de aulas.", "old": false}, {"t": "(Redação alterada pela Portaria nº 1.671, de 11/07/2022).", "old": false}, {"t": "Art. 6º A hora-atividade deverá ser cumprida semanalmente.", "old": false}, {"t": "Art. 7º Do total da carga horária de hora-atividade a ser cumprida na unidade escolar, 50% será destinada a encontros de planejamento integrado por área do conhecimento e/ou inter-áreas, devendo estes serem realizados em grupos interdisciplinares, coordenados e orientados pela equipe gestora e/ou equipe pedagógica.", "old": false}, {"t": "§1º Os encontros de planejamento integrado por área do conhecimento e/ou inter-áreas são destinados para:", "old": false}, {"t": "a) elaboração de planos de aula que desenvolvam habilidades previstas no Currículo Base do Território Catarinense, que privilegiem a diversificação de metodologias (incluindo as ativas), o uso de tecnologias (inclusive as digitais), a seleção de material didático apropriado e o emprego de instrumentos de avaliação pertinentes às habilidades abordadas.", "old": false}, {"t": "b) estudo do Currículo Base do Território Catarinense, do Projeto Político-Pedagógico (PPP) da escola e das normas e orientações emitidas pela coordenadoria Regional de Educação e/ou pela Secretaria de Estado da Educação.", "old": false}, {"t": "c) formação em serviço com prioridade àquela oferecida pela própria unidade escolar, Coordenadoria Regional de Educação e/ou pela Secretaria de Estado da Educação.", "old": false}, {"t": "d) participação em grupos de estudos disciplinares e/ou interdisciplinares, a fim de discutir e planejar encaminhamentos teórico-metodológicos para qualificar as práticas pedagógicas.", "old": false}, {"t": "e) realização de atividades pedagógicas previstas no Projeto Político-Pedagógico (PPP) e no Plano de Ação da unidade escolar.", "old": false}, {"t": "f) participação dos pré-conselhos e dos conselhos de classe.", "old": false}, {"t": "§2º Cabe à equipe pedagógica organizar um quadro de horário que possibilite a todos os professores da mesma área de conhecimento realizar os encontros de planejamento integrado semanalmente, respeitando a proporcionalidade de horas do contrato de trabalho.", "old": false}, {"t": "§3º É de responsabilidade da equipe pedagógica e dos professores de cada área de conhecimento a adoção de um instrumento de registro dos encontros de planejamento integrado, preferencialmente de forma virtual, para que possam periodicamente avaliar as ações planejadas.", "old": false}, {"t": "Art. 8º A parte restante da carga horária da hora-atividade, a ser cumprida tanto na unidade escolar quanto fora dela, é destinada à realização de atividades tais como:", "old": false}, {"t": "a) diagnosticar, acompanhar e zelar pelo processo de aprendizagem dos estudantes em parceria com a equipe gestora/pedagógica.", "old": false}, {"t": "b) elaborar planejamento trimestral, semestral ou anual, bem como os respectivos planos de aula alinhados ao planejamento coletivo das áreas do conhecimento.", "old": false}, {"t": "c) selecionar, elaborar, corrigir e preparar a devolutiva de atividades avaliativas.", "old": false}, {"t": "d) efetivar registros de avaliação, frequência e outras informações concernentes ao processo pedagógico e avaliativo nos sistemas disponibilizados pela Secretaria de Estado da Educação.", "old": false}, {"t": "e) participar de estudos e formações continuadas promovidas pela própria unidade escolar, Coordenadoria Regional de Educação e/ou pela Secretaria de Estado da Educação.", "old": false}, {"t": "f) atender familiares ou responsáveis pelos estudantes, quando necessário.", "old": false}, {"t": "g) dialogar com instituições parceiras da escola e/ou da Secretaria de Estado da Educação, quando necessário.", "old": false}, {"t": "h) realizar ações relativas à atualização do Projeto Político-Pedagógico e/ou desenvolvimento de atividades previstas no Plano de Ação da unidade escolar.", "old": false}, {"t": "i) participar de atividades que visam consolidar os processos de gestão democrática (conselho deliberativo escolar, APP, entre outros).", "old": false}, {"t": "Parágrafo único. É autorizado o cumprimento da hora atividade destinada ao planejamento individual durante o intervalo entre os turnos de trabalho.", "old": false}, {"t": "(Parágrafo acrescentado pela Portaria nº 1.671, de 11/07/2022).", "old": false}, {"t": "Art. 9º Quando o planejamento integrado coincidir com a Parada Pedagógica, dar-se-á prioridade a esta última, pois se trata de um momento coletivo previsto no calendário escolar.", "old": false}, {"t": "Art. 10 A ausência não justificada ao período destinado à hora-atividade será considerada como falta injustificada ao trabalho.", "old": false}, {"t": "Art. 11 É de responsabilidade da equipe gestora de cada unidade escolar assegurar o cumprimento semanal da hora-atividade, tanto nos momentos de planejamento integrado quanto das demais atividades inerentes à docência cumpridas individualmente.", "old": false}, {"t": "Parágrafo único O cumprimento da hora-atividade deve ser registrado em livro ponto.", "old": true}, {"t": "(Parágrafo suprimido pela Portaria nº 1.671, de 11/07/2022).", "old": false}, {"t": "Art. 12 Esta portaria entra em vigor a partir da data de sua publicação.", "old": false}, {"t": "Florianópolis, 03 de fevereiro de 2022.", "old": false}, {"t": "Luiz Fernando Cardoso", "old": false}, {"t": "Secretário de Estado da Educação", "old": false}]}, MAT=[{"cod": "4675", "nome": "Técnico em Administração", "tipo": "EMIEP", "turno": "Diurno", "periodo": "Anual", "aulaMin": 48, "semanas": 40, "etapas": [{"n": 1, "nome": "1ª série", "titulo": "", "disc": [{"cod": 58, "nome": "ECONOMIA", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 147, "nome": "DIREITO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 255, "nome": "BIOLOGIA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 96.0, "aulas": 3, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 433, "nome": "CONTABILIDADE", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 442, "nome": "ADMINISTRAÇÃO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 475, "nome": "FÍSICA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 628, "nome": "ARTE", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 3866, "nome": "PROJETO DE VIDA", "ch": 32.0, "aulas": 1, "tipo": "Projeto de vida"}]}, {"n": 2, "nome": "2ª série", "titulo": "", "disc": [{"cod": 30, "nome": "EMPREENDEDORISMO", "ch": 96.0, "aulas": 3, "tipo": "Itinerário"}, {"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 628, "nome": "ARTE", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 969, "nome": "MARKETING", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 1828, "nome": "GESTÃO DE PESSOAS", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 3866, "nome": "PROJETO DE VIDA", "ch": 32.0, "aulas": 1, "tipo": "Projeto de vida"}, {"cod": 5048, "nome": "GESTÃO DE QUALIDADE", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}]}, {"n": 3, "nome": "3ª série", "titulo": "", "disc": [{"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 96.0, "aulas": 3, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 628, "nome": "ARTE", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 1224, "nome": "GESTÃO FINANCEIRA", "ch": 96.0, "aulas": 3, "tipo": "Itinerário"}, {"cod": 3866, "nome": "PROJETO DE VIDA", "ch": 32.0, "aulas": 1, "tipo": "Projeto de vida"}, {"cod": 5365, "nome": "PRÁTICAS EM ROTINAS ADMINISTRATIVAS", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 5366, "nome": "GESTÃO DA PRODUÇÃO", "ch": 96.0, "aulas": 3, "tipo": "Itinerário"}]}], "sigla": "ADM"}, {"cod": "5494", "nome": "Técnico em Logística", "tipo": "EMIEP", "turno": "Diurno", "periodo": "Anual", "aulaMin": 48, "semanas": 40, "etapas": [{"n": 1, "nome": "1ª série", "titulo": "Auxiliar de Operações Logísticas", "disc": [{"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 283, "nome": "LOGÍSTICA", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 442, "nome": "ADMINISTRAÇÃO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 628, "nome": "ARTE", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 1523, "nome": "ATIVIDADES INTEGRADORAS", "ch": 40.0, "aulas": 0, "tipo": "Livre (só aluno)"}, {"cod": 5380, "nome": "GESTÃO DE ESTOQUES, ARMAZ E MOVIMENTAÇÃO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 5415, "nome": "SEGURANÇA E HIGIENE DO TRABALHO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}]}, {"n": 2, "nome": "2ª série", "titulo": "Assistente em Logística", "disc": [{"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 453, "nome": "DIREITO E LEGISLAÇÃO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 628, "nome": "ARTE", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 1523, "nome": "ATIVIDADES INTEGRADORAS", "ch": 40.0, "aulas": 0, "tipo": "Livre (só aluno)"}, {"cod": 1667, "nome": "SISTEMAS DE INFORMAÇÃO", "ch": 96.0, "aulas": 3, "tipo": "Itinerário"}, {"cod": 5381, "nome": "GESTÃO DE CUSTOS LOGÍSTICOS", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 5382, "nome": "GESTÃO DE TRANSPORTES E INFRAESTRUTURA", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}]}, {"n": 3, "nome": "3ª série", "titulo": "Técnico em Logística", "disc": [{"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 433, "nome": "CONTABILIDADE", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 1523, "nome": "ATIVIDADES INTEGRADORAS", "ch": 40.0, "aulas": 0, "tipo": "Livre (só aluno)"}, {"cod": 3908, "nome": "LOGÍSTICA INTERNACIONAL E COM. EXTERIOR", "ch": 96.0, "aulas": 3, "tipo": "Itinerário"}, {"cod": 5383, "nome": "GESTÃO DE COMPRAS E CADEIA DE SUPRIMENTO", "ch": 96.0, "aulas": 3, "tipo": "Itinerário"}]}], "sigla": "LOG"}, {"cod": "5497", "nome": "Técnico em Qualidade", "tipo": "EMIEP", "turno": "Diurno", "periodo": "Anual", "aulaMin": 48, "semanas": 40, "etapas": [{"n": 1, "nome": "1ª série", "titulo": "Auxiliar de Qualidade", "disc": [{"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 486, "nome": "DESENHO TÉCNICO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 513, "nome": "QUÍMICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 628, "nome": "ARTE", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 1523, "nome": "ATIVIDADES INTEGRADORAS", "ch": 40.0, "aulas": 0, "tipo": "Livre (só aluno)"}, {"cod": 1667, "nome": "SISTEMAS DE INFORMAÇÃO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 5048, "nome": "GESTÃO DE QUALIDADE", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 5415, "nome": "SEGURANÇA E HIGIENE DO TRABALHO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}]}, {"n": 2, "nome": "2ª série", "titulo": "Assistente de Qualidade", "disc": [{"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 538, "nome": "ADMINISTRAÇÃO DA PRODUÇÃO", "ch": 96.0, "aulas": 3, "tipo": "Itinerário"}, {"cod": 628, "nome": "ARTE", "ch": 32.0, "aulas": 1, "tipo": "Regular"}, {"cod": 1523, "nome": "ATIVIDADES INTEGRADORAS", "ch": 40.0, "aulas": 0, "tipo": "Livre (só aluno)"}, {"cod": 2686, "nome": "METROLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 3794, "nome": "NORMATIZAÇÃO E LEGISLAÇÃO DA QUALIDADE", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 4795, "nome": "PROCESSOS DE FABRICAÇÃO", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}]}, {"n": 3, "nome": "3ª série", "titulo": "Técnico em Qualidade", "disc": [{"cod": 255, "nome": "BIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 301, "nome": "MATEMÁTICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 302, "nome": "GEOGRAFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 304, "nome": "HISTÓRIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 307, "nome": "EDUCAÇÃO FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 319, "nome": "LÍNGUA ESTRANGEIRA - INGLÊS", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 401, "nome": "LÍNGUA PORTUGUESA E LITERATURA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 437, "nome": "SOCIOLOGIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 475, "nome": "FÍSICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 513, "nome": "QUÍMICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 536, "nome": "FILOSOFIA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 685, "nome": "METODOLOGIA CIENTÍFICA", "ch": 64.0, "aulas": 2, "tipo": "Regular"}, {"cod": 1523, "nome": "ATIVIDADES INTEGRADORAS", "ch": 40.0, "aulas": 0, "tipo": "Livre (só aluno)"}, {"cod": 2807, "nome": "CUSTOS DA QUALIDADE", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 3795, "nome": "AUDITORIA DA QUALIDADE", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}, {"cod": 5389, "nome": "CONTROLE ESTATÍSTICO DE PROCESSOS", "ch": 64.0, "aulas": 2, "tipo": "Itinerário"}]}], "sigla": "QUA"}, {"cod": "4741", "nome": "Técnico em Administração", "tipo": "Concomitante-Subsequente", "turno": "Noturno", "periodo": "Semestral", "aulaMin": 40, "semanas": 24, "etapas": [{"n": 1, "nome": "1º módulo", "titulo": "", "disc": [{"cod": 30, "nome": "EMPREENDEDORISMO", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 58, "nome": "ECONOMIA", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 147, "nome": "DIREITO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 385, "nome": "PORTUGUÊS INSTRUMENTAL", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 433, "nome": "CONTABILIDADE", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 442, "nome": "ADMINISTRAÇÃO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 1667, "nome": "SISTEMAS DE INFORMAÇÃO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 1828, "nome": "GESTÃO DE PESSOAS", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 2248, "nome": "MATEMÁTICA FINANCEIRA", "ch": 48.0, "aulas": 3, "tipo": "Regular"}]}, {"n": 2, "nome": "2º módulo", "titulo": "", "disc": [{"cod": 283, "nome": "LOGÍSTICA", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 538, "nome": "ADMINISTRAÇÃO DA PRODUÇÃO", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 699, "nome": "ADMINISTRAÇÃO FINANCEIRA", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 731, "nome": "GESTÃO DA QUALIDADE", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 969, "nome": "MARKETING", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 5042, "nome": "CONTABILIDADE DE CUSTOS", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 5596, "nome": "PRÁTICAS DE ROTINAS ADMINISTRATIVAS", "ch": 64.0, "aulas": 4, "tipo": "Regular"}]}], "sigla": "ADM"}, {"cod": "4739", "nome": "Técnico em Contabilidade", "tipo": "Concomitante-Subsequente", "turno": "Noturno", "periodo": "Semestral", "aulaMin": 40, "semanas": 24, "etapas": [{"n": 1, "nome": "1º módulo", "titulo": "", "disc": [{"cod": 385, "nome": "PORTUGUÊS INSTRUMENTAL", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 453, "nome": "DIREITO E LEGISLAÇÃO", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 699, "nome": "ADMINISTRAÇÃO FINANCEIRA", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 744, "nome": "RECURSOS HUMANOS", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 1315, "nome": "CONTABILIDADE BÁSICA", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 1667, "nome": "SISTEMAS DE INFORMAÇÃO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 2248, "nome": "MATEMÁTICA FINANCEIRA", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 5044, "nome": "GESTÃO DA QUALIDADE EM SERVIÇOS", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 5587, "nome": "SISTEMAS CONTÁBEIS INFORMATIZADOS I", "ch": 48.0, "aulas": 3, "tipo": "Regular"}]}, {"n": 2, "nome": "2º módulo", "titulo": "", "disc": [{"cod": 116, "nome": "CONTABILIDADE FISCAL INFORMATIZADA", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 1103, "nome": "ANÁLISE GERENCIAL DE BALANÇO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 3656, "nome": "CONTABILIDADE TRIBUTÁRIA", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 5041, "nome": "CONTABILIDADE INTERMEDIÁRIA", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 5042, "nome": "CONTABILIDADE DE CUSTOS", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 5586, "nome": "CONTABILIDADE AVANÇADA", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 5588, "nome": "SISTEMAS CONTÁBEIS INFORMATIZADOS II", "ch": 80.0, "aulas": 5, "tipo": "Regular"}]}], "sigla": "CONT"}, {"cod": "4727", "nome": "Técnico em Logística", "tipo": "Concomitante-Subsequente", "turno": "Noturno", "periodo": "Semestral", "aulaMin": 40, "semanas": 24, "etapas": [{"n": 1, "nome": "1º módulo", "titulo": "", "disc": [{"cod": 385, "nome": "PORTUGUÊS INSTRUMENTAL", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 442, "nome": "ADMINISTRAÇÃO", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 463, "nome": "ECONOMIA E MERCADO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 1667, "nome": "SISTEMAS DE INFORMAÇÃO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 3906, "nome": "FUNDAMENTOS DE LOGÍSTICA", "ch": 80.0, "aulas": 5, "tipo": "Regular"}, {"cod": 5032, "nome": "ESTATÍSTICA E MATEMÁTICA APLICADA", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 5380, "nome": "GESTÃO DE ESTOQUES, ARMAZ E MOVIMENTAÇÃO", "ch": 80.0, "aulas": 5, "tipo": "Regular"}]}, {"n": 2, "nome": "2º módulo", "titulo": "", "disc": [{"cod": 433, "nome": "CONTABILIDADE", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 453, "nome": "DIREITO E LEGISLAÇÃO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 558, "nome": "RELAÇÕES HUMANAS", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 3908, "nome": "LOGÍSTICA INTERNACIONAL E COM. EXTERIOR", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 3909, "nome": "GESTÃO DE COMPRAS LOGÍS. E CADEIA DE SUP", "ch": 80.0, "aulas": 5, "tipo": "Regular"}, {"cod": 5381, "nome": "GESTÃO DE CUSTOS LOGÍSTICOS", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 5382, "nome": "GESTÃO DE TRANSPORTES E INFRAESTRUTURA", "ch": 80.0, "aulas": 5, "tipo": "Regular"}, {"cod": 5415, "nome": "SEGURANÇA E HIGIENE DO TRABALHO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}]}], "sigla": "LOG"}, {"cod": "4738", "nome": "Técnico em Qualidade", "tipo": "Concomitante-Subsequente", "turno": "Noturno", "periodo": "Semestral", "aulaMin": 40, "semanas": 24, "etapas": [{"n": 1, "nome": "1º módulo", "titulo": "", "disc": [{"cod": 402, "nome": "ESTATÍSTICA", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 486, "nome": "DESENHO TÉCNICO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 538, "nome": "ADMINISTRAÇÃO DA PRODUÇÃO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 558, "nome": "RELAÇÕES HUMANAS", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 589, "nome": "METROLOGIA", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 685, "nome": "METODOLOGIA CIENTÍFICA", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 731, "nome": "GESTÃO DA QUALIDADE", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 1667, "nome": "SISTEMAS DE INFORMAÇÃO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 3794, "nome": "NORMATIZAÇÃO E LEGISLAÇÃO DA QUALIDADE", "ch": 64.0, "aulas": 4, "tipo": "Regular"}]}, {"n": 2, "nome": "2º módulo", "titulo": "", "disc": [{"cod": 127, "nome": "CONTROLE ESTATÍSTICO DE PROCESSO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 731, "nome": "GESTÃO DA QUALIDADE", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 1058, "nome": "SEGURANÇA E HIGIENE NO TRABALHO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 3386, "nome": "GESTÃO DE PROJETOS", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 3795, "nome": "AUDITORIA DA QUALIDADE", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 3796, "nome": "SUSTENTABILIDADE", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 4795, "nome": "PROCESSOS DE FABRICAÇÃO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 5553, "nome": "CUSTOS DE QUALIDADE", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 5554, "nome": "TECNOL E SISTEMAS DA GESTÃO DA QUALIDADE", "ch": 48.0, "aulas": 3, "tipo": "Regular"}]}], "sigla": "QUA"}, {"cod": "4726", "nome": "Técnico em Recursos Humanos", "tipo": "Concomitante-Subsequente", "turno": "Noturno", "periodo": "Semestral", "aulaMin": 40, "semanas": 24, "etapas": [{"n": 1, "nome": "1º módulo", "titulo": "", "disc": [{"cod": 385, "nome": "PORTUGUÊS INSTRUMENTAL", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 433, "nome": "CONTABILIDADE", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 453, "nome": "DIREITO E LEGISLAÇÃO", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 558, "nome": "RELAÇÕES HUMANAS", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 744, "nome": "RECURSOS HUMANOS", "ch": 64.0, "aulas": 4, "tipo": "Regular"}, {"cod": 1667, "nome": "SISTEMAS DE INFORMAÇÃO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 2248, "nome": "MATEMÁTICA FINANCEIRA", "ch": 64.0, "aulas": 4, "tipo": "Regular"}]}, {"n": 2, "nome": "2º módulo", "titulo": "", "disc": [{"cod": 30, "nome": "EMPREENDEDORISMO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 558, "nome": "RELAÇÕES HUMANAS", "ch": 80.0, "aulas": 5, "tipo": "Regular"}, {"cod": 744, "nome": "RECURSOS HUMANOS", "ch": 80.0, "aulas": 5, "tipo": "Regular"}, {"cod": 769, "nome": "SEGURANÇA DO TRABALHO", "ch": 32.0, "aulas": 2, "tipo": "Regular"}, {"cod": 5534, "nome": "SISTEMAS DA INFORMAÇÃO", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 5557, "nome": "INCLUSÃO DE PESSOAS COM DEFICIÊNCIA", "ch": 48.0, "aulas": 3, "tipo": "Regular"}, {"cod": 5583, "nome": "ADMINISTRAÇÃO E GESTÃO DA QUALIDADE", "ch": 64.0, "aulas": 4, "tipo": "Regular"}]}], "sigla": "RH"}], KEY='ha2026.v1', INST='Institucional / Geral';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const DIA=['domingo','segunda','terça','quarta','quinta','sexta','sábado'];
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const clone=o=>JSON.parse(JSON.stringify(o));
+const uniq=a=>[...new Set(a.filter(Boolean))];
+const DFULL={ADMF:'ADMINISTRAÇÃO FINANCEIRA',CONAV:'CONTABILIDADE AVANÇADA',CONTINT:'CONTABILIDADE INTERMEDIÁRIA',GP:'GESTÃO DE PESSOAS'};
+const splitG=d=>{const p=String(d||'').split('/');return p.length>1&&p.every(x=>DFULL[x])?p.map(x=>DFULL[x]):null};
+const FERIADOS=[['Carnaval','2026-02-16','2026-02-17'],['Sexta-feira Santa','2026-04-03','2026-04-03'],['Tiradentes','2026-04-21','2026-04-21'],['Dia do Trabalho','2026-05-01','2026-05-01'],['Corpus Christi','2026-06-04','2026-06-04'],['Independência','2026-09-07','2026-09-07'],['Nossa Senhora Aparecida','2026-10-12','2026-10-12'],['Finados','2026-11-02','2026-11-02'],['Consciência Negra','2026-11-20','2026-11-20']];
+
+/* ---------- dados ---------- */
+const seedRegs=()=>SEED.map(r=>({id:uid(),d:r[0],i:r[1],f:r[2],local:r[6],ativs:[{disc:r[3],tipo:r[4],desc:r[5],res:r[7]}]}));
+const defCfg=()=>({...clone(CFG0),prof:'',reg:6,regMes:{},cal:{ini:'2026-02-02',fim:'2026-12-23',per:[{nome:'Férias de meio de ano',ini:'2026-07-23',fim:'2026-08-02',conta:false}]}});
+const norm=r=>{if(!Array.isArray(r.ativs)){r.ativs=[{disc:r.disc||'',tipo:r.tipo||'',desc:r.desc||'',res:r.res||''}];['disc','tipo','desc','res'].forEach(k=>delete r[k])}return r};
+const fixTxt=v=>/^parada pedag/i.test(v||'')?'Parada pedagógica':v;
+function migrate(S){
+ S.regs.forEach(norm);S.drafts=Array.isArray(S.drafts)?S.drafts:[];S.drafts.forEach(norm);
+ const c=S.cfg;
+ if((S.v||1)<2){
+  c.atrib=c.atrib||Object.entries(c.haDisc||{}).filter(([,v])=>+v>0).map(([disc,ha])=>({disc,ha:+ha,ini:'',fim:''}));
+  ['haDisc','dias','semMode','sem'].forEach(k=>delete c[k]);
+  c.regMes=Object.fromEntries(Object.entries(c.regMes||{}).filter(([,v])=>v!=null&&v!==''));
+  const NOT=['Formação pedagógica','Projeto Olitef','Projeto Desafio Liga Jovem - Sebrae'];
+  const fixA=a=>{a.tipo=fixTxt(a.tipo);a.desc=fixTxt(a.desc);a.res=fixTxt(a.res);if(NOT.includes(a.disc)||/^parada pedag/i.test(a.disc||''))a.disc=INST;
+   const g=splitG(a.disc);return g?g.map(d=>({...a,disc:d,grp:a.disc,min:undefined})):[a]};
+  const fixR=r=>{r.ativs=r.ativs.flatMap(fixA);if(r.local&&/^AUDIT/.test(r.local))r.local='Auditório da Escola'};
+  S.regs.forEach(fixR);S.drafts.forEach(fixR);
+  c.disciplinas=uniq([...c.disciplinas.filter(d=>!splitG(d)&&!NOT.includes(d)&&!/^parada/i.test(d)),INST]);
+  c.tipos=uniq([...c.tipos.map(fixTxt),'Parada pedagógica']);
+  c.descricoes=uniq([...c.descricoes.map(fixTxt),'Parada pedagógica']);c.resultados=uniq(c.resultados.map(fixTxt));
+  c.cal=c.cal||defCfg().cal;c.cal.per=(c.cal.per||[]).map(p=>({...p,conta:!!p.conta}));
+  FERIADOS.forEach(([nome,ini,fim])=>{if(!c.cal.per.some(p=>p.ini===ini))c.cal.per.push({nome,ini,fim,conta:true})});
+  c.cal.per.sort((a,b)=>(a.ini||'').localeCompare(b.ini||''));
+  if(!c.modelos)c.modelos=[
+   {id:uid(),nome:'Correção GP na escola',local:'Sala dos Professores',ativs:[{disc:'GESTÃO DE PESSOAS',tipo:'Correção de avaliações',desc:'Correção de prova / atividade avaliativa',res:'Correção de prova / atividade avaliativa'}]},
+   {id:uid(),nome:'Material didático em casa',local:'Casa (atividade extraclasse)',ativs:[{disc:'GESTÃO DE PESSOAS',tipo:'Organização de material didático',desc:'Organização de material para impressão',res:'Projeto estruturado e salvo em Drive'}]},
+   {id:uid(),nome:'Formação pedagógica',local:'Auditório da Escola',ativs:[{disc:INST,tipo:'Formação pedagógica',desc:'Formação pedagógica',res:'Formação pedagógica'}]}];
+  c.fech=c.fech||{};S.log=S.log||[];S.v=2}
+ if((S.v||1)<3){c.vinc=c.vinc||{tipo:'',jornada:40};c.atrib=(c.atrib||[]).map(a=>({disc:a.disc,turma:a.turma||'',aulas:+a.aulas||0,ini:a.ini||'',fim:a.fim||''}));delete c.regMes;
+  c.locEsc=c.locEsc||c.locais.filter(l=>/escola|sala|laborat|audit|stp|cedup/i.test(l)&&!/casa|online|extern/i.test(l));
+  c.tipos=uniq([...c.tipos,'Planejamento integrado (área)','Conselho de classe']);
+  c.tiposPI=c.tiposPI||c.tipos.filter(t=>/planejamento integrado|reunião pedag|formação pedag|parada pedag|conselho de classe/i.test(t));S.v=3}
+ if((S.v||1)<4){const vt=(c.vinc&&c.vinc.tipo)||'efetivo';c.atrib=(c.atrib||[]).map(a=>({...a,vinc:a.vinc||vt}));c.vinc={jornada:(c.vinc&&c.vinc.jornada)||40};S.v=4}
+ c.atrib=c.atrib||[];c.modelos=c.modelos||[];c.fech=c.fech||{};S.log=S.log||[];c.vinc=c.vinc||{jornada:40};c.atrib.forEach(a=>{if(!a.vinc)a.vinc='efetivo'});c.locEsc=c.locEsc||[];c.tiposPI=c.tiposPI||[];
+ return S}
+let S=migrate({regs:[],drafts:[],cfg:defCfg()});
+let save=()=>{};
+
+/* ---------- utilidades ---------- */
+const tm=t=>{const[a,b]=(t||'').split(':').map(Number);return a*60+b};
+const mins=r=>tm(r.f)-tm(r.i);
+const hm=m=>{m=Math.round(m);const s=m<0?'−':'';m=Math.abs(m);return s+Math.floor(m/60)+'h'+String(m%60).padStart(2,'0')};
+const dec=(h,n=1)=>(h<-0.04?'−':'')+Math.abs(h).toLocaleString('pt-BR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const sg=h=>(h>0.04?'+':'')+dec(h);
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const ymd=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const addD=(s,n)=>{const d=pd(s);d.setDate(d.getDate()+n);return ymd(d)};
+const br=s=>s.slice(8,10)+'/'+s.slice(5,7);
+const brY=s=>br(s)+'/'+s.slice(0,4);
+const mesNome=k=>{const m=MES[+k.slice(5,7)-1];return m[0].toUpperCase()+m.slice(1)+' '+k.slice(0,4)};
+const months=Array.from({length:12},(_,i)=>'2026-'+String(i+1).padStart(2,'0'));
+const monday=s=>{const d=pd(s);d.setDate(d.getDate()-(d.getDay()+6)%7);return ymd(d)};
+const today=ymd(new Date());
+const nowHM=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const opts=(arr,sel,all)=>(all?`<option value="">${esc(all)}</option>`:'')+arr.map(v=>`<option${v===sel?' selected':''}>${esc(v)}</option>`).join('');
+const optK=(arr,v)=>opts(v&&!arr.includes(v)?[...arr,v]:arr,v);
+let tt;const toast=(msg,undo)=>{$('#t-msg').textContent=msg;const u=$('#t-undo');u.hidden=!undo;u.onclick=()=>{undo();$('#toast').hidden=true};$('#toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('#toast').hidden=true,undo?6000:3200)};
+
+/* ---------- calendário e HA ---------- */
+const C=()=>S.cfg.cal;
+const outYear=d=>{const c=C();return !!((c.ini&&d<c.ini)||(c.fim&&d>c.fim))};
+const perOn=d=>(C().per||[]).find(p=>p.ini&&p.fim&&d>=p.ini&&d<=p.fim);
+const excl=d=>{if(outYear(d))return true;const p=perOn(d);return !!(p&&!p.conta)};
+const letivo=d=>{const w=pd(d).getDay();return w>0&&w<6&&!outYear(d)&&!perOn(d)};
+const motivo=d=>{const c=C();if(c.ini&&d<c.ini)return'antes do início do ano letivo';if(c.fim&&d>c.fim)return'após o término do ano letivo';const p=perOn(d);return p?(p.nome||'período sem HA'):''};
+const ativa=(a,d)=>(!a.ini||d>=a.ini)&&(!a.fim||d<=a.fim);
+const aulasOn=(d,A=S.cfg.atrib)=>A.filter(a=>ativa(a,d)).reduce((s,a)=>s+(+a.aulas||0),0);
+const aulasDisc=(disc,d)=>S.cfg.atrib.filter(a=>a.disc===disc&&ativa(a,d)).reduce((s,a)=>s+(+a.aulas||0),0);
+const MINAU={10:8,20:16,30:24,40:32};
+/* HA semanal em minutos: t total, e na escola, f fora (Portaria 226/2022 art. 3º e 4º, Anexo II; Portaria 3247/2024) */
+function haLeg(aulas,v){v=v||{};
+ if(v.tipo==='act'){const t=aulas*25;return{t,e:t/2,f:t/2}}
+ if(v.tipo==='efetivo'){const J=(+v.jornada||40)*60,base=J/3,f=base/2,e=Math.max(0,Math.min(base/2,J-aulas*45-f));return{t:e+f,e,f,base}}
+ const t=(+S.cfg.reg||0)*60;return{t,e:t/2,f:t/2}}
+/* HA da semana somando os vínculos: aulas de efetivo seguem a jornada do cargo; aulas de ACT, 25 min cada */
+function haGrp(d,A=S.cfg.atrib,J=S.cfg.vinc.jornada){const on=A.filter(a=>ativa(a,d)),o={};
+ ['efetivo','act'].forEach(k=>{const L=on.filter(a=>(a.vinc||'efetivo')===k);if(L.length){const n=L.reduce((s,a)=>s+(+a.aulas||0),0);o[k]={n,h:haLeg(n,{tipo:k,jornada:J})}}});return o}
+function haWeek(d){if(!S.cfg.atrib.length)return haLeg(0,{});const g=haGrp(d),r={t:0,e:0,f:0};Object.values(g).forEach(x=>{r.t+=x.h.t;r.e+=x.h.e;r.f+=x.h.f});return r}
+const vincTxt=d=>{if(!S.cfg.atrib.length)return'HA padrão';const g=haGrp(d);return [g.efetivo?'efetivo '+S.cfg.vinc.jornada+' h':'',g.act?'ACT':''].filter(Boolean).join(' + ')||'sem aulas'};
+const haDay=d=>haWeek(d).t/60;
+const haOn=(disc,d)=>{const g=haGrp(d);return S.cfg.atrib.filter(a=>a.disc===disc&&ativa(a,d)).reduce((s,a)=>{const x=g[a.vinc||'efetivo'];return s+(x&&x.n?x.h.t/60*(+a.aulas||0)/x.n:0)},0)};
+const isEsc=r=>S.cfg.locEsc.includes(r.local);
+const isPI=t=>S.cfg.tiposPI.includes(t);
+const metaO=ds=>ds.filter(letivo).reduce((o,d)=>{const h=haWeek(d);o.t+=h.t/300;o.e+=h.e/300;return o},{t:0,e:0});
+const daysOf=k=>{const[y,m]=k.split('-').map(Number),o=[];for(let d=new Date(y,m-1,1);d.getMonth()===m-1;d.setDate(d.getDate()+1))o.push(ymd(d));return o};
+const metaDias=ds=>metaO(ds).t;
+const hrs=L=>L.reduce((a,r)=>a+mins(r),0)/60;
+const parts=r=>{const T=Math.max(0,mins(r)),A=r.ativs||[],fix=A.reduce((s,a)=>s+(+a.min||0),0),free=A.filter(a=>!(+a.min)),rest=Math.max(0,T-fix);
+ const byHA=free.length>1&&free.every(a=>a.grp&&haOn(a.disc,r.d)>0),w=a=>byHA?haOn(a.disc,r.d):1,W=free.reduce((s,a)=>s+w(a),0);
+ return A.map(a=>({...a,m:+a.min||(W?rest*w(a)/W:0),modo:a.grp?(byHA?'dividido pela HA':'dividido igualmente'):''}))};
+const gParts=r=>{const o=[];parts(r).forEach(a=>{const k=[a.tipo,a.desc,a.res,a.link||''].join('|');let g=o.find(x=>x.k===k);if(!g){g={k,tipo:a.tipo,desc:a.desc,res:a.res,link:a.link,modo:a.modo,ds:[]};o.push(g)}g.ds.push({disc:a.disc,m:a.m})});return o};
+const dTxt=(g,multi)=>g.ds.map(x=>esc(x.disc)+(multi?` <span class="num">(${hm(x.m)})</span>`:'')).join(' · ');
+const sumBy=(L,f)=>{const o={};L.forEach(r=>{const k=f(r);o[k]=(o[k]||0)+mins(r)});return o};
+const sumA=(L,k)=>{const o={};L.forEach(r=>parts(r).forEach(a=>{const v=a[k]||'—';o[v]=(o[v]||0)+a.m}));return o};
+const inL=L=>L.filter(r=>!excl(r.d));
+const isClosed=d=>!!S.cfg.fech[d.slice(0,7)];
+function weeksOf(k){const ds=daysOf(k),out=[];let m=monday(ds[0]);while(m<=ds[ds.length-1]){const wd=[0,1,2,3,4,5,6].map(i=>addD(m,i)).filter(d=>d.startsWith(k));
+ const util=wd.filter(d=>{const w=pd(d).getDay();return w>0&&w<6});
+ if(util.length){const R=inL(S.regs.filter(r=>wd.includes(r.d))),h=hrs(R),he=hrs(R.filter(isEsc)),mo=metaO(wd);out.push({m,meta:mo.t,metaE:mo.e,h,he,n:util.length,let:util.filter(letivo).length,ok:mo.t>0?(h>=mo.t-0.01&&he>=mo.e-0.01):null})}
+ m=addD(m,7)}return out}
+const piH=L=>L.filter(isEsc).reduce((a,r)=>a+parts(r).filter(x=>isPI(x.tipo)).reduce((s,x)=>s+x.m,0),0)/60;
+function stats(k){const ds=daysOf(k),du=ds.filter(letivo).length,sem=du/5,mo=metaO(ds),LA=S.regs.filter(r=>r.d.startsWith(k)),L=inL(LA),h=hrs(L),he=hrs(L.filter(isEsc)),W=weeksOf(k).filter(w=>w.meta>0);
+ return{k,du,sem,ex:mo.t,exE:mo.e,regSem:sem?mo.t/sem:null,h,he,hf:h-he,fo:hrs(LA)-h,n:LA.length,LA,L,media:sem?h/sem:null,saldo:h-mo.t,saldoE:he-mo.e,wk:W.filter(w=>w.ok).length,wt:W.length,pi:piH(L),exPI:mo.e/2}}
+const resA=r=>{const a=r.ativs[0]||{},n=r.ativs.length;return esc(a.tipo)+' · '+esc(a.disc)+(n>1?` · +${n-1} atividade${n>2?'s':''}`:a.desc?' · '+esc(a.desc):'')};
+const lastMonth=()=>{const ks=S.regs.map(r=>r.d.slice(0,7)).sort();return ks.length?ks[ks.length-1]:today.slice(0,7)};
+let pMes=S.regs.some(r=>r.d.startsWith(today.slice(0,7)))?today.slice(0,7):lastMonth(), pKey='tipo';
+
+/* ---------- Painel ---------- */
+function semanaAtual(){const m=monday(today),wd=[0,1,2,3,4,5,6].map(i=>addD(m,i)),mo=metaO(wd),R=inL(S.regs.filter(r=>wd.includes(r.d))),h=hrs(R),he=hrs(R.filter(isEsc));
+ const lab=`Semana de ${br(m)} a ${br(addD(m,4))}`;
+ if(!mo.t){$('#p-wk').innerHTML=`<div><p>${lab}</p><b class="big num">${dec(h)} h</b></div><div class="st">Sem HA exigida nesta semana<br><span class="note">${esc(motivo(today)||'sem dias letivos')}</span></div>`;return}
+ const falta=mo.t-h,faltaE=mo.e-he;
+ $('#p-wk').innerHTML=`<div><p>${lab} · ${wd.filter(letivo).length} dias letivos</p><b class="big num">${hm(h*60)} de ${hm(mo.t*60)}</b><p class="sub">Na escola: ${hm(he*60)} de ${hm(mo.e*60)} (mínimo 50%)</p></div><div class="st ${falta>0.01||faltaE>0.01?'':'p'}">${falta>0.01?'Faltam '+hm(falta*60):'Total cumprido'}${faltaE>0.01?`<br><span class="n">faltam ${hm(faltaE*60)} na escola</span>`:''}</div><div class="tr"><i class="${h>=mo.t?'ok':''}" style="width:${Math.min(100,h/mo.t*100)}%"></i></div>`}
+function aviso(){const a=$('#p-aviso');let m='';
+ if(!S.regs.length&&!S.cfg.atrib.length)m='<b>Bem-vindo!</b> Para começar, vá a <a href="#config">Configurações</a>: cadastre suas aulas pela matriz curricular e, se quiser, importe o backup do protótipo ou os lançamentos da planilha 2026.';
+ else if(!S.cfg.atrib.length)m='Cadastre as <b>aulas atribuídas</b>, com o vínculo de cada disciplina (efetivo ou ACT), em <a href="#config">Configurações</a> para calcular a HA pela legislação. Até lá vale a HA padrão.';
+ else if(!S.cfg.locEsc.length)m='Marque em <a href="#config">Configurações › Listas › Locais</a> quais locais ficam <b>na escola</b>, para conferir os 50% na unidade escolar.';
+ a.innerHTML=m;a.hidden=!m}
+function painel(){aviso();semanaAtual();
+ const used=new Set(S.regs.map(r=>r.d.slice(0,7)));
+ $('#p-mes').innerHTML=months.map(k=>`<option value="${k}"${k===pMes?' selected':''}>${mesNome(k)}${used.has(k)?'':' (vazio)'}${S.cfg.fech[k]?' · fechado':''}</option>`).join('');
+ const s=stats(pMes);
+ $('#p-title').textContent=mesNome(pMes);
+ $('#p-sub').textContent=`${s.n} lançamentos em ${new Set(s.LA.map(r=>r.d)).size} dias`+(s.fo>0.04?` · ${dec(s.fo)} h fora do período letivo (não entram no cálculo)`:'')+(s.du?'':' · mês sem dias letivos')+(S.cfg.fech[pMes]?` · fechado em ${brY(S.cfg.fech[pMes].slice(0,10))}`:'');
+ const pos=s.du&&s.saldo>=0,vt=vincTxt(daysOf(pMes).find(letivo)||pMes+'-15');
+ $('#p-kpis').innerHTML=`<div class="kpi"><span>Realizado no mês</span><b class="num">${dec(s.h)} h</b><em>${hm(s.h*60)}</em></div>
+ <div class="kpi"><span>Média semanal</span><b class="num">${s.media==null?'—':dec(s.media)+' h'}</b><em>${s.du?`÷ ${dec(s.sem,1)} semanas · ${s.du} dias letivos`:'sem dias letivos'}</em></div>
+ <div class="kpi"><span>HA exigida</span><b class="num">${s.regSem==null?'—':dec(s.regSem)+' h'}</b><em>${s.du?`por semana · ${dec(s.ex)} h no mês · ${vt}`:'sem obrigação'}</em></div>
+ <div class="kpi ${!s.du?'':pos?'pos':'neg'}"><span>Saldo do mês</span><b class="num">${s.du?sg(s.saldo)+' h':'—'}</b><em>${s.du?`por semana: ${sg(s.saldo/s.sem)} h`:''}</em></div>`;
+ $('#p-kpis2').innerHTML=s.du?`<div class="kpi ${s.saldoE>=-0.04?'':'neg'}"><span>Na escola (mínimo 50%)</span><b class="num">${dec(s.he)} h</b><em>exigido ${dec(s.exE)} h · ${sg(s.saldoE)} h</em></div>
+ <div class="kpi"><span>Fora da escola</span><b class="num">${dec(s.hf)} h</b><em>metade da HA: ${dec(s.ex-s.exE)} h</em></div>
+ <div class="kpi ${s.wk<s.wt?'neg':''}"><span>Semanas cumpridas</span><b class="num">${s.wk} de ${s.wt}</b><em>total e parte na escola</em></div>
+ <div class="kpi"><span>Planejamento integrado</span><b class="num">${dec(s.pi)} h</b><em>referência ${dec(s.exPI)} h (50% da HA na escola)</em></div>`:'';
+ const W=weeksOf(pMes);
+ if(!W.length||!s.n&&!s.du){$('#p-weeks').innerHTML='<div class="empty">Nenhum lançamento neste mês. Use <a href="#lancar">Lançar</a> para começar.</div>'}
+ else{const max=Math.max(1,...W.map(w=>Math.max(w.h,w.meta)))*1.12;
+  $('#p-weeks').innerHTML=`<div class="weeks">${W.map(w=>`<div class="wk" title="Realizado ${dec(w.h)} h (na escola ${dec(w.he)} h) · HA ${dec(w.meta)} h (na escola ${dec(w.metaE)} h)"><b class="num">${dec(w.h)}</b><div class="stk" style="height:${w.h/max*100}%"><i class="fo" style="flex:${Math.max(0,w.h-w.he)}"></i><i class="es" style="flex:${w.he}"></i></div>${w.meta?`<span class="tg" style="bottom:${w.meta/max*100}%"></span>`:''}</div>`).join('')}</div>
+  <div class="wkl">${W.map(w=>`<span>sem. ${br(w.m)}<br>${w.meta?`<span class="${w.ok?'ok':'pd'}">${w.ok?'cumprida':'pendente'}</span>${w.let<5?' · '+w.let+'d':''}`:'sem HA'}</span>`).join('')}</div>
+  <div class="legend"><span><i class="ln"></i>HA da semana (proporcional aos dias letivos)</span><span><i style="background:var(--teal)"></i>Na escola</span><span><i style="background:var(--teal);opacity:.42"></i>Fora da escola</span></div>`}
+ bars('#p-bars',pKey==='local'?sumBy(s.L,r=>r.local||'—'):sumA(s.L,pKey));
+ // por disciplina
+ const ds=daysOf(pMes).filter(letivo),D=sumA(s.L,'disc'),discs=uniq(S.cfg.atrib.filter(a=>ds.some(d=>ativa(a,d))).map(a=>a.disc));
+ if(!discs.length){$('#p-dnote').textContent='Cadastre as aulas atribuídas por disciplina em Configurações para acompanhar a HA de cada uma.';$('#p-disc').innerHTML=''}
+ else{$('#p-dnote').textContent='Exigido = HA total distribuída na proporção das aulas de cada disciplina, nos dias letivos em que valem. Atividades institucionais (formação, reuniões, parada pedagógica) contam no total da HA.';
+  let rest=0;Object.entries(D).forEach(([k,v])=>{if(!discs.includes(k))rest+=v});
+  $('#p-disc').innerHTML=discs.map(d=>{const ex=ds.reduce((a,x)=>a+haOn(d,x)/5,0),f=(D[d]||0)/60,df=f-ex;return `<div class="bar"><span class="t" title="${esc(d)}">${esc(d)}</span><span class="num">${dec(f)} de ${dec(ex)} h<span class="df ${df>=-0.04?'p':'n'}">${sg(df)}</span></span><div class="tr"><i class="${f>=ex?'ok':''}" style="width:${ex?Math.min(100,f/ex*100):0}%"></i></div></div>`}).join('')
+   +(rest?`<div class="bar"><span class="t">Institucional e outras</span><span class="num">${dec(rest/60)} h</span></div>`:'')}
+ const M=sumBy(inL(S.regs),r=>r.d.slice(0,7)),mx=Math.max(1,...Object.values(M));
+ $('#p-months').innerHTML=months.filter(k=>M[k]).map(k=>`<div class="bar"><span class="t">${mesNome(k)}</span><span class="num">${dec(M[k]/60)} h</span><div class="tr"><i style="width:${M[k]/mx*100}%"></i></div></div>`).join('')||'<div class="empty">Sem dados no ano.</div>'}
+function bars(sel,o){const e=Object.entries(o).sort((a,b)=>b[1]-a[1]),mx=e.length?e[0][1]:1,t=e.reduce((a,x)=>a+x[1],0);
+ $(sel).innerHTML=e.map(([k,v])=>`<div class="bar"><span class="t" title="${esc(k)}">${esc(k)}</span><span class="num">${dec(v/60)} h · ${Math.round(v/t*100)}%</span><div class="tr"><i style="width:${v/mx*100}%"></i></div></div>`).join('')||'<div class="empty">Sem lançamentos.</div>'}
+$('#p-mes').onchange=e=>{pMes=e.target.value;painel()};
+$('#p-seg').onclick=e=>{const b=e.target.closest('button');if(!b)return;pKey=b.dataset.k;$$('#p-seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));painel()};
+
+/* ---------- Lançar ---------- */
+let editId=null,draftId=null,openDraft=null,endNow=false;
+function renderAtivs(A){const c=S.cfg,n=A.length;
+ $('#f-ativs').innerHTML=A.map((a,i)=>`<fieldset class="atv"><legend>Atividade ${i+1}${n>1?' de '+n:''}</legend>
+ <label class="fl">Disciplina<select class="a-disc">${optK(c.disciplinas,a.disc)}</select></label>
+ <label class="fl">Tipo de atividade<select class="a-tipo">${optK(c.tipos,a.tipo)}</select></label>
+ <label class="fl">Descrição detalhada<input class="a-desc" list="dl-desc" value="${esc(a.desc)}" placeholder="Escolha da lista ou escreva"></label>
+ <label class="fl">Resultado / evidência<input class="a-res" list="dl-res" value="${esc(a.res)}" placeholder="Escolha da lista ou escreva"></label>
+ <label class="fl w2">Link da evidência <small>(Drive, Classroom… opcional)</small><input class="a-link" type="url" inputmode="url" value="${esc(a.link)}" placeholder="https://"></label>
+ ${n>1?`<div class="ah"><label class="fl">Tempo (min)<input type="number" class="a-min" min="0" step="5" value="${esc(a.min||'')}" placeholder="auto"></label><span class="al"></span><button type="button" class="rm" data-rm="${i}">Remover</button></div>`:''}
+ <input type="hidden" class="a-grp" value="${esc(a.grp||'')}"></fieldset>`).join('');calc()}
+const readAtivs=()=>$$('#f-ativs .atv').map(f=>{const g=s=>f.querySelector(s)?.value.trim()||'';const a={disc:g('.a-disc'),tipo:g('.a-tipo'),desc:g('.a-desc'),res:g('.a-res')};const l=g('.a-link'),m=+g('.a-min'),gr=g('.a-grp');if(l)a.link=l;if(m>0)a.min=m;if(gr)a.grp=gr;return a});
+$('#f-add').onclick=()=>{const A=readAtivs();A.push({disc:(A.at(-1)||{}).disc});renderAtivs(A);const l=$$('#f-ativs .a-tipo').at(-1);l&&l.focus()};
+$('#f-ativs').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const A=readAtivs();A.splice(+b.dataset.rm,1);if(A.length===1)delete A[0].min;renderAtivs(A)});
+function clearF(){$('#f').reset();$('#f-d').value=today;renderAtivs([{}])}
+function fillSelects(){const c=S.cfg;$('#f-local').innerHTML=optK(c.locais,$('#f-local').value);
+ $('#dl-desc').innerHTML=c.descricoes.map(v=>`<option value="${esc(v)}">`).join('');$('#dl-res').innerHTML=c.resultados.map(v=>`<option value="${esc(v)}">`).join('');
+ renderAtivs($('#f-ativs .atv')?readAtivs():[{}])}
+const F=['d','i','f','local'];
+const setF=r=>{F.forEach(k=>{const el=$('#f-'+k);if(el.tagName==='SELECT'&&r[k]&&![...el.options].some(o=>o.value===r[k]))el.insertAdjacentHTML('beforeend',`<option>${esc(r[k])}</option>`);el.value=r[k]??''});renderAtivs(clone(r.ativs&&r.ativs.length?r.ativs:[{}]))};
+const getF=()=>({...Object.fromEntries(F.map(k=>[k,$('#f-'+k).value.trim()])),ativs:readAtivs()});
+const checkMin=r=>{const A=r.ativs;if(A.length<2)return'';const T=mins(r),fix=A.reduce((s,a)=>s+(+a.min||0),0),free=A.filter(a=>!(+a.min)).length;
+ if(fix>T)return`A soma dos tempos informados (${hm(fix)}) passa do total do período (${hm(T)}).`;
+ if(!free&&fix!==T)return`A soma dos tempos (${hm(fix)}) deve ser igual ao total do período (${hm(T)}), ou deixe alguma atividade em “auto”.`;return''};
+const badLink=r=>r.ativs.find(a=>a.link&&!/^https?:\/\/\S+$/i.test(a.link));
+function calc(){const r=getF(),w=$('#f-warn'),inf=$('#f-info');w.textContent='';inf.textContent='';$$('#f-ativs .al').forEach(s=>s.textContent='');
+ if(r.d){if(isClosed(r.d))w.textContent=`${mesNome(r.d.slice(0,7))} está fechado; reabra o mês no Resumo para lançar nele. `;
+  else if(excl(r.d))inf.textContent=`Data fora do período letivo (${motivo(r.d)}): o lançamento fica registrado, mas não entra no cálculo da HA.`;
+  else if(perOn(r.d))inf.textContent=`${motivo(r.d)}: dia sem HA exigida; as horas lançadas contam no realizado.`;
+  else if(!letivo(r.d))inf.textContent='Fim de semana: sem HA exigida; as horas lançadas contam no realizado.'}
+ if(!r.i||!r.f){$('#f-tot').textContent='0h00';$('#f-tot2').textContent='Informe início e término';return}
+ const m=mins(r);$('#f-tot').textContent=hm(m);
+ if(m<=0){$('#f-tot2').textContent='';w.textContent+='O término precisa ser depois do início.';return}
+ $('#f-tot2').textContent=`${m} min · ${dec(m/60,2)} h${r.d?' · '+DIA[pd(r.d).getDay()]:''}${r.local?(S.cfg.locEsc.includes(r.local)?' · na escola':' · fora da escola'):''}`;
+ const ov=S.regs.find(x=>x.id!==editId&&x.d===r.d&&tm(r.i)<tm(x.f)&&tm(x.i)<tm(r.f));
+ if(ov)w.textContent+=`Atenção: sobrepõe o lançamento das ${ov.i} às ${ov.f} (${ov.ativs[0].tipo}). `;
+ const P=parts(r),als=$$('#f-ativs .al');P.forEach((a,i)=>{if(als[i])als[i].textContent='≈ '+hm(a.m)+(a.min?'':a.modo?' ('+a.modo+')':' (divisão automática)')});
+ const cm=checkMin(r);if(cm)w.textContent+=cm}
+$('#f').addEventListener('input',calc);$('#f').addEventListener('change',calc);
+function chips(){const last=[...S.regs].sort((a,b)=>(b.d+b.f).localeCompare(a.d+a.f))[0];
+ const P=[['Manhã 07:30–11:30','07:30','11:30'],['Tarde 13:00–17:00','13:00','17:00'],['Noite 18:30–21:45','18:30','21:45']];
+ $('#l-mods').innerHTML=S.cfg.modelos.length&&!editId?'<span class="lb">Modelos:</span>'+S.cfg.modelos.map(m=>`<button class="chip mod" data-mod="${esc(m.id)}">${esc(m.nome)}</button>`).join(''):'';
+ $('#l-chips').innerHTML=(!editId?'<button class="chip" data-now>Início agora</button>':'')+(last&&!editId?`<button class="chip" data-last>Repetir último (${esc(last.ativs[0].tipo)}${last.ativs.length>1?' +'+(last.ativs.length-1):''})</button>`:'')+P.map(p=>`<button class="chip" data-i="${p[1]}" data-f="${p[2]}">${p[0]}</button>`).join('');
+ $('#l-chips').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if('now' in b.dataset){$('#f-d').value=today;$('#f-i').value=nowHM();$('#f-f').value='';calc();$('#f-draft').focus()}
+  else if('last' in b.dataset){setF({...last,d:$('#f-d').value||today,f:''})}else{$('#f-i').value=b.dataset.i;$('#f-f').value=b.dataset.f;calc()}};
+ $('#l-mods').onclick=e=>{const b=e.target.closest('[data-mod]');if(!b)return;const m=S.cfg.modelos.find(x=>x.id===b.dataset.mod);if(!m)return;
+  if(m.local){$('#f-local').innerHTML=optK(S.cfg.locais,m.local)}renderAtivs(clone(m.ativs));toast(`Modelo “${m.nome}” aplicado; confira data e horário.`)}}
+function lancar(id){let fresh=null;
+ if(id){editId=id;draftId=null;fresh=S.regs.find(x=>x.id===id)}
+ else if(openDraft){draftId=openDraft;openDraft=null;editId=null;fresh=S.drafts.find(x=>x.id===draftId)}
+ if(draftId&&!S.drafts.some(x=>x.id===draftId))draftId=null;
+ fillSelects();chips();drafts();
+ const ed=!!editId,dr=!!draftId;
+ $('#l-title').textContent=ed?'Editar lançamento':dr?'Concluir rascunho':'Novo lançamento';
+ $('#f-save').textContent=ed?'Salvar alterações':dr?'Registrar lançamento':'Salvar lançamento';
+ $('#f-again').hidden=ed;$('#f-draft').hidden=ed;$('#f-draft').textContent=dr?'Atualizar rascunho':'Salvar como rascunho';
+ $('#f-cancel').textContent=ed?'Cancelar edição':dr?'Fechar rascunho':'Limpar';
+ if(fresh){setF(fresh);if(dr&&endNow&&fresh.d===today){$('#f-f').value=nowHM();calc();$('#f-save').focus()}else if(dr&&endNow){$('#f-f').focus();toast('Rascunho de outro dia: informe o horário de término.')}}
+ else if(!$('#f-d').value){$('#f-d').value=today;calc()}
+ endNow=false}
+function drafts(){const h=S.drafts.map(r=>{const hoje=r.d===today,el=hoje?Math.max(0,tm(nowHM())-tm(r.i)):null;
+ return `<div class="dr"><div class="dt"><b>Em andamento desde ${esc(r.i)}${hoje?'':' de '+br(r.d)}</b><span>${resA(r)}</span></div>${el!=null?`<div class="el num" title="Tempo decorrido">${hm(el)}</div>`:''}<button class="btn pri" data-end="${esc(r.id)}">Encerrar${hoje?' agora':''}</button><button class="btn" data-open="${esc(r.id)}">Abrir</button><button class="btn dng" data-del="${esc(r.id)}">Descartar</button></div>`}).join('');
+ $$('[data-drafts]').forEach(e=>e.innerHTML=h)}
+document.addEventListener('click',e=>{const b=e.target.closest('.dr button');if(!b)return;const id=b.dataset.end||b.dataset.open||b.dataset.del,r=S.drafts.find(x=>x.id===id);if(!r)return;
+ if(b.dataset.del){const i=S.drafts.indexOf(r);S.drafts.splice(i,1);if(draftId===id){draftId=null;clearF()}save();drafts();if(location.hash==='#lancar')lancar();toast('Rascunho descartado.',()=>{S.drafts.splice(i,0,r);save();drafts()});return}
+ openDraft=id;endNow=!!b.dataset.end;if(location.hash!=='#lancar')location.hash='lancar';else lancar()});
+setInterval(()=>{if(S.drafts.length)drafts()},30000);
+function saveDraft(){const r=getF();
+ if(!r.d||!r.i){toast('Para o rascunho, informe ao menos data e início.');return}
+ if(isClosed(r.d)){toast(`${mesNome(r.d.slice(0,7))} está fechado.`);return}
+ if(r.f&&mins(r)<=0){toast('O término precisa ser depois do início.');return}
+ if(draftId)Object.assign(S.drafts.find(x=>x.id===draftId),r);else S.drafts.push({id:uid(),...r});
+ const msg=draftId?'Rascunho atualizado.':'Rascunho salvo. Encerre quando terminar a atividade.';
+ draftId=null;save();clearF();lancar();toast(msg)}
+$('#f-draft').onclick=saveDraft;
+function submit(again){const r=getF();
+ if(!r.d||!r.i){toast('Preencha data e início.');return}
+ if(!r.f){toast('Falta o término. Para concluir depois, use “Salvar como rascunho”.');$('#f-f').focus();return}
+ if(mins(r)<=0){toast('O término precisa ser depois do início.');return}
+ const cm=checkMin(r);if(cm){toast(cm);return}
+ const bl=badLink(r);if(bl){toast('O link da evidência precisa começar com http:// ou https://');return}
+ const old=editId&&S.regs.find(x=>x.id===editId);
+ if(isClosed(r.d)||(old&&isClosed(old.d))){toast('Mês fechado: reabra no Resumo para alterar.');return}
+ const now=new Date().toISOString();
+ if(old){Object.assign(old,r,{u:now});save();toast('Lançamento atualizado.');editId=null;clearF();location.hash='registros';return}
+ S.regs.push({id:uid(),...r,c:now});if(draftId){S.drafts=S.drafts.filter(x=>x.id!==draftId);draftId=null}save();pMes=r.d.slice(0,7);
+ toast(`Lançado: ${hm(mins(r))} em ${br(r.d)}${r.ativs.length>1?' ('+r.ativs.length+' atividades)':''}.`);
+ if(again){lancar();renderAtivs(r.ativs.map(a=>({disc:a.disc,tipo:a.tipo})));$('#f-i').value=r.f;$('#f-f').value='';calc();$('#f-f').focus()}else{clearF();location.hash='painel'}}
+$('#f').onsubmit=e=>{e.preventDefault();submit(false)};
+$('#f-again').onclick=()=>submit(true);
+$('#f-cancel').onclick=()=>{if(editId){editId=null;clearF();location.hash='registros'}else{draftId=null;clearF();lancar()}};
+$('#f-mod').onclick=()=>{$('#f-modbox').hidden=false;$('#f-modnome').value=(readAtivs()[0]||{}).tipo||'';$('#f-modnome').focus()};
+$('#f-modno').onclick=()=>$('#f-modbox').hidden=true;
+$('#f-modok').onclick=()=>{const nome=$('#f-modnome').value.trim();if(!nome){toast('Dê um nome ao modelo.');return}
+ const A=readAtivs().map(a=>{const b={...a};delete b.link;delete b.grp;return b});S.cfg.modelos.push({id:uid(),nome,local:$('#f-local').value,ativs:A});save();$('#f-modbox').hidden=true;chips();toast(`Modelo “${nome}” guardado.`)};
+
+/* ---------- Registros ---------- */
+let lim=60;
+function registros(){const c=S.cfg,keep=id=>$(id).value;
+ const used=[...new Set(S.regs.map(r=>r.d.slice(0,7)))].sort().reverse(),sv=[keep('#r-mes'),keep('#r-disc'),keep('#r-tipo')];
+ $('#r-mes').innerHTML=`<option value="">Todos os meses</option>`+used.map(k=>`<option value="${k}"${k===sv[0]?' selected':''}>${mesNome(k)}</option>`).join('');
+ $('#r-disc').innerHTML=opts(uniq([...c.disciplinas,...S.regs.flatMap(r=>r.ativs.map(a=>a.disc))]),sv[1],'Todas as disciplinas');
+ $('#r-tipo').innerHTML=opts(uniq([...c.tipos,...S.regs.flatMap(r=>r.ativs.map(a=>a.tipo))]),sv[2],'Todos os tipos');
+ const q=$('#r-q').value.toLowerCase();
+ const L=S.regs.filter(r=>(!sv[0]||r.d.startsWith(sv[0]))&&(!sv[1]||r.ativs.some(a=>a.disc===sv[1]))&&(!sv[2]||r.ativs.some(a=>a.tipo===sv[2]))&&(!q||JSON.stringify([r.local,r.ativs]).toLowerCase().includes(q))).sort((a,b)=>(b.d+a.i).localeCompare(a.d+b.i));
+ const tot=L.reduce((a,r)=>a+mins(r),0);
+ $('#r-sum').innerHTML=`${L.length} lançamentos · <b class="num">${dec(tot/60)} h</b> (${hm(tot)})`;
+ let h='',dd='';L.slice(0,lim).forEach(r=>{if(r.d!==dd){dd=r.d;const dt=S.regs.filter(x=>x.d===dd).reduce((a,x)=>a+mins(x),0);
+   const tg=excl(dd)?`<span class="tag fo">fora do período: ${esc(motivo(dd))}</span>`:perOn(dd)?`<span class="tag fe">${esc(motivo(dd))}: sem HA exigida</span>`:'';
+   h+=`<tr class="day"><td colspan="5">${brY(dd)} · ${DIA[pd(dd).getDay()]} · ${hm(dt)}${tg}${isClosed(dd)?'<span class="tag lk">mês fechado</span>':''}</td></tr>`}
+  const cl=isClosed(r.d);
+  h+=`<tr><td class="num">${esc(r.i)}–${esc(r.f)}</td><td class="r num">${hm(mins(r))}</td><td>${esc(r.local)}</td><td><ul class="alist">${gParts(r).map(g=>`<li><b>${esc(g.tipo)}</b> · ${dTxt(g,r.ativs.length>1)}${g.modo&&g.ds.length>1?` <span>(${g.modo})</span>`:''}${g.desc?`<br><span>${esc(g.desc)}</span>`:''}${g.res?`<br><span>→ ${esc(g.res)}</span>`:''}${g.link&&/^https?:/i.test(g.link)?` <a href="${esc(g.link)}" target="_blank" rel="noopener">evidência ↗</a>`:''}</li>`).join('')}</ul></td><td><div class="ia"><button data-e="${esc(r.id)}"${cl?' disabled title="Mês fechado"':''}>Editar</button><button data-c="${esc(r.id)}" title="Copiar para hoje">Copiar</button><button data-x="${esc(r.id)}"${cl?' disabled title="Mês fechado"':''}>Excluir</button></div></td></tr>`});
+ $('#r-body').innerHTML=h||'<tr><td colspan="5"><div class="empty">Nenhum lançamento com esses filtros.</div></td></tr>';
+ $('#r-more').hidden=L.length<=lim}
+['#r-q','#r-mes','#r-disc','#r-tipo'].forEach(s=>$(s).addEventListener('input',()=>{lim=60;registros()}));
+$('#r-more').onclick=()=>{lim+=60;registros()};
+$('#r-body').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.dataset.e){location.hash='lancar';setTimeout(()=>lancar(b.dataset.e))}
+ if(b.dataset.c){const r=S.regs.find(x=>x.id===b.dataset.c);editId=null;location.hash='lancar';setTimeout(()=>{setF({...r,d:today});toast('Dados copiados; ajuste data e horário e salve.')})}
+ if(b.dataset.x){const i=S.regs.findIndex(x=>x.id===b.dataset.x),r=S.regs[i];S.regs.splice(i,1);save();registros();toast(`Excluído: ${br(r.d)} ${r.i}–${r.f}.`,()=>{S.regs.splice(i,0,r);save();registros()})}};
+$('#r-csv').onclick=async()=>{const H=['DATA','SEMANA','MÊS','H/INÍCIO','H/TÉRMINO','TOTAL (min)','TOTAL (h)','DISCIPLINA','TIPO DE ATIVIDADE','DESCRIÇÃO DETALHADA','LOCAL','RESULTADO / EVIDÊNCIA','LINK DA EVIDÊNCIA','CONTA NA HA','NA ESCOLA'];
+ const q=v=>`"${String(v??'').replace(/"/g,'""')}"`;
+ const rows=[...S.regs].sort((a,b)=>(a.d+a.i).localeCompare(b.d+b.i)).flatMap(r=>parts(r).map(a=>[brY(r.d),DIA[pd(r.d).getDay()],r.d.slice(0,7),r.i,r.f,Math.round(a.m),dec(a.m/60,2),a.disc,a.tipo,a.desc,r.local,a.res,a.link||'',excl(r.d)?'não':'sim',isEsc(r)?'sim':'não'].map(q).join(';')));
+ try{await navigator.clipboard.writeText([H.map(q).join(';'),...rows].join('\n'));toast('CSV copiado. Cole no Excel ou Planilhas.')}catch(e){toast('Não foi possível copiar neste navegador.')}};
+
+/* ---------- Resumo ---------- */
+let reabrir=null;
+function resumo(){let T=0,TF=0,TE=0,TEE=0,THE=0,C=0,DU=0,WK=0,WT=0;
+ $('#z-body').innerHTML=months.filter(k=>{const s=stats(k);return s.n||s.du}).map(k=>{const s=stats(k);T+=s.h;TF+=s.fo;C+=s.n;DU+=s.du;THE+=s.he;WK+=s.wk;WT+=s.wt;if(s.du){TE+=s.ex;TEE+=s.exE}const f=S.cfg.fech[k];
+  const fc=f?`<span class="fc">Fechado em ${brY(f.slice(0,10))}</span><button class="btn" data-ro="${k}">${reabrir===k?'Confirmar reabertura':'Reabrir'}</button>`:(s.n||s.du)?`<button class="btn" data-fe="${k}">Fechar mês</button>`:'';
+  return `<tr><td>${mesNome(k)}</td><td class="r num">${s.n}</td><td class="r num">${s.du}<span class="fc">${dec(s.sem,1)} sem.</span></td><td class="r num">${s.fo>0.04?dec(s.fo):'—'}</td><td class="r num">${dec(s.h)}</td><td class="r num">${s.du?dec(s.ex):'—'}</td>
+  <td class="r num ${!s.du?'':s.saldoE>=-0.04?'':'n'}">${dec(s.he)}</td><td class="r num">${s.du?dec(s.exE):'—'}</td><td class="r num">${s.media==null?'—':dec(s.media)}</td><td class="r num ${!s.du?'':s.saldo>=-0.04?'p':'n'}">${s.du?sg(s.saldo):'—'}</td><td class="r num ${s.wk<s.wt?'n':''}">${s.wt?s.wk+'/'+s.wt:'—'}</td><td>${fc}</td></tr>`}).join('');
+ $('#z-foot').innerHTML=`<tr><td>Total anual</td><td class="r num">${C}</td><td class="r num">${DU}</td><td class="r num">${TF>0.04?dec(TF):'—'}</td><td class="r num">${dec(T)}</td><td class="r num">${dec(TE)}</td><td class="r num">${dec(THE)}</td><td class="r num">${dec(TEE)}</td><td></td><td class="r num ${T-TE>=0?'p':'n'}">${sg(T-TE)}</td><td class="r num">${WT?WK+'/'+WT:'—'}</td><td></td></tr>`;
+ $('#z-log').innerHTML=S.log.length?[...S.log].reverse().map(l=>`<li>${esc(new Date(l.t).toLocaleString('pt-BR'))} — ${esc(l.txt)}</li>`).join(''):'<li>Nenhum mês fechado ainda.</li>'}
+$('#z-body').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const now=new Date().toISOString();
+ if(b.dataset.fe){const k=b.dataset.fe;if(S.drafts.some(r=>r.d.startsWith(k))){toast('Há rascunho aberto neste mês; conclua ou descarte antes de fechar.');return}
+  S.cfg.fech[k]=now;S.log.push({t:now,txt:`${mesNome(k)} fechado (${dec(stats(k).h)} h realizadas)`});save();resumo();toast(`${mesNome(k)} fechado. Gere o relatório em Relatório.`)}
+ if(b.dataset.ro){const k=b.dataset.ro;if(reabrir!==k){reabrir=k;resumo();setTimeout(()=>{if(reabrir===k){reabrir=null;resumo()}},5000);return}
+  delete S.cfg.fech[k];reabrir=null;S.log.push({t:now,txt:`${mesNome(k)} reaberto`});save();resumo();toast(`${mesNome(k)} reaberto; a reabertura ficou registrada.`)}});
+
+/* ---------- Relatório ---------- */
+let xMes=null;
+const TB='width:100%;border-collapse:collapse;font-size:13px;margin:6px 0 10px';
+const TH='border:1px solid #999;padding:5px 6px;background:#eef3f3;text-align:left;font-weight:700';
+const TD='border:1px solid #999;padding:5px 6px;vertical-align:top';
+const TDR=TD+';text-align:right;white-space:nowrap';
+function relatorio(){if(!xMes)xMes=pMes;const used=new Set(S.regs.map(r=>r.d.slice(0,7)));
+ $('#x-mes').innerHTML=months.filter(k=>used.has(k)||stats(k).du).map(k=>`<option value="${k}"${k===xMes?' selected':''}>${mesNome(k)}${S.cfg.fech[k]?' · fechado':''}</option>`).join('');
+ const s=stats(xMes),c=S.cfg,f=c.fech[xMes];
+ $('#x-note').textContent=(f?'':'Este mês ainda não foi fechado: feche-o no Resumo antes de entregar. ')+(c.head?'':'Envie a imagem oficial do cabeçalho em Configurações; até lá sai um cabeçalho em texto. ')+(c.prof?'':'Informe seu nome em Configurações.');
+ const ds=daysOf(xMes).filter(letivo),D=sumA(s.L,'disc'),discs=uniq(c.atrib.filter(a=>ds.some(d=>ativa(a,d))).map(a=>a.disc));
+ const head=c.head?`<img src="${c.head}" alt="Cabeçalho" style="max-width:100%;display:block;margin:0 auto 10px">`:`<div style="text-align:center;font-weight:700;line-height:1.4;border-bottom:2px solid #333;padding-bottom:8px;margin-bottom:10px">ESTADO DE SANTA CATARINA<br>SECRETARIA DE ESTADO DA EDUCAÇÃO<br>CEDUP HERMANN HERING</div>`;
+ const L=[...s.LA].sort((a,b)=>(a.d+a.i).localeCompare(b.d+b.i));
+ $('#x-doc').innerHTML=`${head}
+ <div style="text-align:center;font-size:17px;font-weight:700;margin:6px 0 12px">RELATÓRIO DE HORA ATIVIDADE — ${mesNome(xMes).toUpperCase()}</div>
+ <table style="${TB}"><tr><td style="${TD}"><b>Professor(a):</b> ${esc(c.prof)||'________________________'}</td><td style="${TD}"><b>Período letivo:</b> ${c.cal.ini?brY(c.cal.ini):'—'} a ${c.cal.fim?brY(c.cal.fim):'—'}</td></tr>
+ <tr><td style="${TD}"><b>Vínculo:</b> ${(()=>{const A=c.atrib.filter(a=>ds.some(d=>ativa(a,d)));const e=A.some(a=>a.vinc==='efetivo'),x=A.some(a=>a.vinc==='act');return [e?'Efetivo (jornada de '+c.vinc.jornada+' h)':'',x?'ACT (admitido em caráter temporário)':''].filter(Boolean).join(' e ')||'HA padrão'})()}</td><td style="${TD}"><b>Aulas atribuídas:</b> ${(()=>{const A=c.atrib.filter(a=>ds.some(d=>ativa(a,d)));return A.length?A.map(a=>esc(a.disc)+(a.turma?' ('+esc(a.turma)+')':'')+': '+a.aulas+' — '+(a.vinc==='act'?'ACT':'efetivo')).join('; '):'—'})()}</td></tr>
+ <tr><td style="${TD}"><b>Dias letivos no mês:</b> ${s.du} (${dec(s.sem,1)} semanas)</td><td style="${TD}"><b>Situação:</b> ${f?'mês fechado em '+brY(f.slice(0,10)):'mês em aberto'}</td></tr></table>
+ <h3>Resumo</h3>
+ <table style="${TB}"><tr><th style="${TH}"></th><th style="${TH}">Exigido</th><th style="${TH}">Realizado</th><th style="${TH}">Saldo</th></tr>
+ <tr><td style="${TD}"><b>HA total</b> (${s.regSem==null?'—':dec(s.regSem)} h/semana)</td><td style="${TDR}">${s.du?dec(s.ex)+' h':'—'}</td><td style="${TDR}">${dec(s.h)} h</td><td style="${TDR}">${s.du?sg(s.saldo)+' h':'—'}</td></tr>
+ <tr><td style="${TD}"><b>Na unidade escolar</b> (mínimo 50%)</td><td style="${TDR}">${s.du?dec(s.exE)+' h':'—'}</td><td style="${TDR}">${dec(s.he)} h</td><td style="${TDR}">${s.du?sg(s.saldoE)+' h':'—'}</td></tr>
+ <tr><td style="${TD}"><b>Fora da unidade escolar</b></td><td style="${TDR}">${s.du?dec(s.ex-s.exE)+' h':'—'}</td><td style="${TDR}">${dec(s.hf)} h</td><td style="${TDR}">—</td></tr>
+ <tr><td style="${TD}"><b>Semanas cumpridas</b></td><td style="${TDR}" colspan="3">${s.wt?s.wk+' de '+s.wt:'—'} · média semanal ${s.media==null?'—':dec(s.media)+' h'} · planejamento integrado ${dec(s.pi)} h</td></tr></table>
+ <p style="font-size:11px;margin:0 0 8px">Cálculo conforme Portaria SED nº 226/2022 (consolidada) e Portaria SED nº 3247/2024: hora-atividade de 1/3 da jornada, em hora-relógio, com no mínimo 50% na unidade escolar e cumprimento semanal.</p>
+ ${s.fo>0.04?`<p style="font-size:12px;margin:0 0 8px">Há ${dec(s.fo)} h lançadas fora do período letivo, registradas abaixo mas não computadas.</p>`:''}
+ ${discs.length?`<h3>Por disciplina</h3><table style="${TB}"><tr><th style="${TH}">Disciplina</th><th style="${TH}">Exigido</th><th style="${TH}">Realizado</th><th style="${TH}">Saldo</th></tr>${discs.map(d=>{const ex=ds.reduce((a,x)=>a+haOn(d,x)/5,0),r=(D[d]||0)/60;return `<tr><td style="${TD}">${esc(d)}</td><td style="${TDR}">${dec(ex)} h</td><td style="${TDR}">${dec(r)} h</td><td style="${TDR}">${sg(r-ex)} h</td></tr>`}).join('')}${(()=>{let o=0;Object.entries(D).forEach(([k,v])=>{if(!discs.includes(k))o+=v});return o?`<tr><td style="${TD}">Institucional e outras</td><td style="${TDR}">—</td><td style="${TDR}">${dec(o/60)} h</td><td style="${TDR}">—</td></tr>`:''})()}</table>`:''}
+ <h3>Lançamentos</h3>
+ <table style="${TB}"><tr><th style="${TH}">Data</th><th style="${TH}">Horário</th><th style="${TH}">Total</th><th style="${TH}">Atividades</th><th style="${TH}">Local</th></tr>
+ ${L.map(r=>`<tr><td style="${TD};white-space:nowrap">${br(r.d)} ${DIA[pd(r.d).getDay()].slice(0,3)}${excl(r.d)?'<br><i>não computado</i>':''}</td><td style="${TD};white-space:nowrap">${esc(r.i)}–${esc(r.f)}</td><td style="${TDR}">${hm(mins(r))}</td><td style="${TD}">${gParts(r).map(g=>`<b>${esc(g.tipo)}</b> · ${g.ds.map(x=>esc(x.disc)+(r.ativs.length>1?' ('+hm(x.m)+')':'')).join(', ')}${g.desc?' — '+esc(g.desc):''}${g.res?' → '+esc(g.res):''}${g.link?`<br><span style="font-size:11px;word-break:break-all">${esc(g.link)}</span>`:''}`).join('<br>')}</td><td style="${TD}">${esc(r.local)}<br><i style="font-size:11px">${isEsc(r)?'na escola':'fora da escola'}</i></td></tr>`).join('')||`<tr><td style="${TD}" colspan="5">Sem lançamentos.</td></tr>`}</table>
+ <h3>Observações</h3><div style="border:1px solid #999;min-height:60px;margin-bottom:28px"></div>
+ <table style="width:100%;margin-top:30px;font-size:13px"><tr><td style="text-align:center;padding:0 12px"><div style="border-top:1px solid #333;padding-top:4px">${esc(c.prof)||'Professor(a)'}</div></td><td style="text-align:center;padding:0 12px"><div style="border-top:1px solid #333;padding-top:4px">Coordenação pedagógica</div></td></tr></table>
+ <p style="font-size:11px;color:#666;margin-top:18px">Gerado em ${new Date().toLocaleString('pt-BR')} pelo sistema Hora Atividade.</p>`}
+$('#x-mes').onchange=e=>{xMes=e.target.value;relatorio()};
+$('#x-print').onclick=()=>{try{window.print()}catch(e){toast('Não foi possível abrir a impressão; use “Copiar para Word / Google Docs”.')}};
+$('#x-copy').onclick=async()=>{const html=$('#x-doc').innerHTML,txt=$('#x-doc').innerText;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([txt],{type:'text/plain'})})]);toast('Relatório copiado com formatação. Cole no Word ou no Google Docs.')}
+ catch(e){try{await navigator.clipboard.writeText(txt);toast('Copiado como texto simples.')}catch(e2){toast('Não foi possível copiar neste navegador.')}}};
+
+/* ---------- Configurações ---------- */
+const itemHTML=(k,v,t)=>`<div class="it"><input value="${esc(v)}" data-old="${esc(v)}" aria-label="${esc(t||'Item')}">${k==='locais'?`<label class="chk"><input type="checkbox" class="esc"${S.cfg.locEsc.includes(v)?' checked':''}>na escola</label>`:k==='tipos'?`<label class="chk"><input type="checkbox" class="pi"${S.cfg.tiposPI.includes(v)?' checked':''}>planej. integrado</label>`:'<span></span>'}<button type="button" class="rm" data-rmit>Remover</button></div>`;
+const LS=[['disciplinas','Disciplinas'],['tipos','Tipos de atividade'],['locais','Locais'],['descricoes','Descrições detalhadas'],['resultados','Resultados / evidências']];
+const atrRow=a=>`<div class="row atr"><label class="fl">Disciplina<select class="t-disc">${optK(S.cfg.disciplinas.filter(d=>d!==INST),a.disc)}</select></label><label class="fl">Vínculo<select class="t-vin"><option value="efetivo"${a.vinc!=='act'?' selected':''}>Efetivo</option><option value="act"${a.vinc==='act'?' selected':''}>ACT</option></select></label><label class="fl">Turma(s)<input class="t-tur" value="${esc(a.turma||'')}" placeholder="opcional"></label><label class="fl">Aulas/sem<input type="number" class="t-au" min="0" max="40" step="1" value="${esc(a.aulas||'')}"></label><label class="fl">Vale de<input type="date" class="t-ini" value="${esc(a.ini||'')}"></label><label class="fl">até<input type="date" class="t-fim" value="${esc(a.fim||'')}"></label><button type="button" class="rm" data-rmrow>Remover</button></div>`;
+const perRow=p=>`<div class="row per"><label class="fl">Período<input class="p-nome" value="${esc(p.nome)}" placeholder="Ex.: Férias, recesso, feriado"></label><label class="fl">De<input type="date" class="p-ini" value="${esc(p.ini)}"></label><label class="fl">Até<input type="date" class="p-fim" value="${esc(p.fim)}"></label><label class="chk"><input type="checkbox" class="p-conta"${p.conta?' checked':''}>horas contam</label><button type="button" class="rm" data-rmrow>Remover</button></div>`;
+const readAtr=()=>$$('#c-atr .row').map(e=>({disc:e.querySelector('.t-disc').value,vinc:e.querySelector('.t-vin').value,turma:e.querySelector('.t-tur').value.trim(),aulas:Math.max(0,Math.round(+e.querySelector('.t-au').value||0)),ini:e.querySelector('.t-ini').value,fim:e.querySelector('.t-fim').value}));
+const readPer=()=>$$('#c-per .row').map(e=>({nome:e.querySelector('.p-nome').value.trim(),ini:e.querySelector('.p-ini').value,fim:e.querySelector('.p-fim').value,conta:e.querySelector('.p-conta').checked}));
+function haMsg(v,n){const h=haLeg(n,v),w=[],i=[];
+ if(v.tipo==='efetivo'){const J=+v.jornada,mn=MINAU[J];if(n&&n<mn)w.push(`Jornada de ${J} h tem no mínimo ${mn} aulas (Portaria 3247/2024, art. 4º).`);if(n>J)w.push(`Acima de ${J} aulas para jornada de ${J} h: confira a atribuição.`);if(n>mn&&n<=J)i.push(`${n-mn} aula(s) acima do mínimo reduzem a parte na escola em ${(n-mn)*45} min (Portaria 226/2022, art. 4º; tabela 2025).`)}
+ if(v.tipo==='act'){if(!n)w.push('Para ACT a HA é de 25 min por aula: cadastre as aulas.');if(n>32)w.push('O Anexo II vai até 32 aulas (40 h).')}
+ return{h,html:`HA semanal <b>${hm(h.t)}</b> (${dec(h.t/60,2)} h): <b>${hm(h.e)}</b> na escola + ${hm(h.f)} fora (${dec(h.e/45,1)} aulas de 45 min na escola).`+w.map(x=>`<span class="w">${x}</span>`).join('')+i.map(x=>`<span class="i">${x}</span>`).join('')}}
+function atrTot(){const J=+$('#c-jor').value,A=readAtr().filter(a=>a.aulas>0),ref=letivo(today)?today:(S.cfg.cal.ini||today),g=haGrp(ref,A,J);
+ $('#c-jorbox').hidden=!readAtr().some(a=>a.vinc==='efetivo');
+ if(!A.length){$('#c-atrtot').innerHTML=`Nenhuma aula cadastrada: vale a HA padrão de ${dec(+$('#c-reg').value||0)} h por semana, metade na escola.`;return}
+ const L=[];let t=0,e=0;
+ if(g.efetivo){L.push(`<p><b>Efetivo</b> (jornada ${J} h), ${g.efetivo.n} aula${g.efetivo.n===1?'':'s'}: `+haMsg({tipo:'efetivo',jornada:J},g.efetivo.n).html+'</p>');t+=g.efetivo.h.t;e+=g.efetivo.h.e}
+ if(g.act){L.push(`<p><b>ACT</b>, ${g.act.n} aula${g.act.n===1?'':'s'}: `+haMsg({tipo:'act'},g.act.n).html+'</p>');t+=g.act.h.t;e+=g.act.h.e}
+ $('#c-atrtot').innerHTML=`<p>Em ${brY(ref)}:</p>`+(L.join('')||'<p>Nenhuma linha em vigor nesta data.</p>')+(g.efetivo&&g.act?`<p><b>Total: ${hm(t)} por semana</b> (${hm(e)} na escola + ${hm(t-e)} fora).</p>`:'')}
+$('#c-jor').onchange=atrTot;$('#c-atr').addEventListener('change',atrTot);
+$('#c-addatr').onclick=()=>{$('#c-atr').insertAdjacentHTML('beforeend',atrRow({}));atrTot()};
+/* matrizes curriculares */
+const curTxt=c=>`${c.sigla} ${c.cod} · ${c.nome} · ${c.tipo==='EMIEP'?'Integrado (EMIEP)':'Pós-médio'} · ${c.turno.toLowerCase()}`;
+const curInfo=c=>`${c.tipo==='EMIEP'?'Ensino médio integrado':'Concomitante/subsequente'}, ${c.turno.toLowerCase()}, ${c.periodo.toLowerCase()}; aula de ${c.aulaMin} min; ${c.semanas} semanas letivas.`;
+function semestres(){const c=S.cfg.cal,f=(c.per||[]).find(p=>!p.conta&&p.ini&&p.ini.slice(5,7)>='06'&&p.ini.slice(5,7)<='08');
+ const a=f?addD(f.ini,-1):'2026-07-15',b=f?addD(f.fim,1):'2026-07-16';return{s1:{ini:c.ini||'',fim:a},s2:{ini:b,fim:c.fim||''}}}
+function matFill(keepEt){const c=MAT[+$('#m-cur').value];if(!c)return;const ei=keepEt?+$('#m-et').value||0:0;
+ $('#m-et').innerHTML=c.etapas.map((e,i)=>`<option value="${i}"${i===ei?' selected':''}>${esc(e.nome)}${e.titulo?' — '+esc(e.titulo):''}</option>`).join('');
+ const S2=semestres(),vg=$('#m-vig').value;
+ $('#m-vig').innerHTML=c.periodo==='Semestral'?`<option value="s1">1º semestre (${S2.s1.ini?br(S2.s1.ini):'início'} a ${br(S2.s1.fim)})</option><option value="s2">2º semestre (${br(S2.s2.ini)} a ${S2.s2.fim?br(S2.s2.fim):'fim'})</option><option value="ano">Ano todo</option>`:'<option value="ano">Ano todo</option>';
+ if([...$('#m-vig').options].some(o=>o.value===vg))$('#m-vig').value=vg;
+ $('#m-info').textContent=curInfo(c);matTab()}
+function matTab(){const c=MAT[+$('#m-cur').value],e=c&&c.etapas[+$('#m-et').value];if(!e)return;const ja=readAtr();
+ $('#m-tab').innerHTML='<tr><th>Disciplina</th><th>Tipo</th><th class="r">C.H.</th><th class="r">Aulas/sem</th><th></th></tr>'+e.disc.filter(d=>d.aulas>0).map((d,i)=>{const on=ja.some(a=>a.disc===d.nome&&(a.turma||'').includes(c.sigla+' '+c.cod));return `<tr class="${on?'on':''}"><td>${esc(d.nome)}</td><td class="tp">${esc(d.tipo)}</td><td class="r num">${d.ch.toLocaleString('pt-BR')} h</td><td class="r num">${d.aulas}</td><td class="r"><button type="button" class="btn" data-madd="${i}">${on?'Adicionar de novo':'Adicionar'}</button></td></tr>`}).join('')}
+$('#c-matopen').onclick=()=>{$('#c-matbox').hidden=false;if(!$('#m-cur').options.length){$('#m-cur').innerHTML=MAT.map((c,i)=>`<option value="${i}">${esc(curTxt(c))}</option>`).join('');matFill()}else matTab();$('#m-cur').focus()};
+$('#c-matclose').onclick=()=>$('#c-matbox').hidden=true;
+$('#m-cur').onchange=()=>matFill();$('#m-et').onchange=matTab;
+$('#m-tab').addEventListener('click',ev=>{const b=ev.target.closest('[data-madd]');if(!b)return;const c=MAT[+$('#m-cur').value],e=c.etapas[+$('#m-et').value],d=e.disc.filter(x=>x.aulas>0)[+b.dataset.madd];
+ const v=$('#m-vig').value,S2=semestres(),per=v==='s1'?S2.s1:v==='s2'?S2.s2:{ini:'',fim:''},tu=$('#m-tur').value.trim();
+ $('#c-atr').insertAdjacentHTML('beforeend',atrRow({disc:d.nome,vinc:$('#m-vin').value,turma:`${c.sigla} ${c.cod} ${e.nome}${tu?' · turma '+tu:''}`,aulas:d.aulas,ini:per.ini,fim:per.fim}));
+ atrTot();matTab();toast(`${d.nome}: ${d.aulas} aulas adicionadas. Salve as configurações para confirmar.`)});
+$('#c-addper').onclick=()=>{$('#c-perbox').open=true;$('#c-per').insertAdjacentHTML('beforeend',perRow({nome:'',ini:'',fim:'',conta:false}));$$('#c-per .p-nome').at(-1).focus()};
+$('#v-config').addEventListener('click',e=>{const b=e.target.closest('[data-rmrow]');if(b){b.closest('.row').remove();atrTot()}
+ const l=e.target.closest('[data-rmit]');if(l)l.closest('.it').remove();
+ const m=e.target.closest('[data-rmmod]');if(m)m.closest('.row').remove();
+ const a=e.target.closest('[data-addit]');if(a){a.insertAdjacentHTML('beforebegin',itemHTML(a.closest('.lst').dataset.k,'','Novo item'));a.previousElementSibling.querySelector('input').focus()}});
+$('#c-atr').addEventListener('input',atrTot);$('#c-reg').addEventListener('input',atrTot);
+function config(){usuarios();const c=S.cfg;$('#c-prof').value=c.prof||'';$('#c-reg').value=c.reg;$('#c-jor').value=String(c.vinc.jornada||40);
+ $('#c-atr').innerHTML=c.atrib.map(atrRow).join('');atrTot();
+ $('#c-ini').value=c.cal.ini||'';$('#c-fim').value=c.cal.fim||'';$('#c-per').innerHTML=(c.cal.per||[]).map(perRow).join('');$('#c-persum').textContent=`Férias, recessos e feriados (${(c.cal.per||[]).length})`;
+ $('#c-mods').innerHTML=c.modelos.length?c.modelos.map(m=>`<div class="row mo" data-id="${esc(m.id)}"><label class="fl">${esc(m.ativs.map(a=>a.tipo).join(' + '))} · ${esc(m.local||'')}<input class="m-nome" value="${esc(m.nome)}" aria-label="Nome do modelo"></label><button type="button" class="rm" data-rmmod>Remover</button></div>`).join(''):'<p class="note">Nenhum modelo ainda.</p>';
+ $('#c-lists').innerHTML=LS.map(([k,t])=>`<details class="lst" data-k="${k}"><summary>${t} (${c[k].length})</summary>${c[k].map(v=>itemHTML(k,v,t)).join('')}<button type="button" class="btn add" data-addit>+ Adicionar</button></details>`).join('');
+ const img=$('#c-headimg');img.hidden=!c.head;$('#c-headrm').hidden=!c.head;if(c.head)img.src=c.head}
+function renomear(k,de,para){const all=[...S.regs,...S.drafts,...S.cfg.modelos];
+ if(k==='locais'){all.forEach(r=>{if(r.local===de)r.local=para})}
+ else{const f={disciplinas:'disc',tipos:'tipo',descricoes:'desc',resultados:'res'}[k];all.forEach(r=>r.ativs.forEach(a=>{if(a[f]===de)a[f]=para}));if(k==='disciplinas')S.cfg.atrib.forEach(a=>{if(a.disc===de)a.disc=para})}}
+$('#c-save').onclick=()=>{const c=S.cfg;
+ const ci=$('#c-ini').value,cf=$('#c-fim').value,P=readPer().filter(p=>p.ini||p.fim||p.nome),A=readAtr().filter(a=>a.aulas>0);
+ if(ci&&cf&&cf<ci){toast('O término do ano letivo precisa ser depois do início.');return}
+ const bp=P.find(p=>!p.ini||!p.fim||p.fim<p.ini);if(bp){toast(`Confira as datas do período “${bp.nome||'sem nome'}”.`);return}
+ const ba=A.find(a=>a.ini&&a.fim&&a.fim<a.ini);if(ba){toast(`Confira o período das aulas de ${ba.disc}.`);return}
+ let ren=0;
+ const esc2=[],pi2=[];$$('#c-lists .lst').forEach(l=>{const k=l.dataset.k,vals=[];l.querySelectorAll('.it').forEach(it=>{const i=it.querySelector('input[data-old]'),v=i.value.trim(),o=i.dataset.old;if(o&&v&&v!==o){renomear(k,o,v);ren++}if(v){vals.push(v);if(it.querySelector('.esc')?.checked)esc2.push(v);if(it.querySelector('.pi')?.checked)pi2.push(v)}});c[k]=uniq(vals)});c.locEsc=uniq(esc2);c.tiposPI=uniq(pi2);
+ c.prof=$('#c-prof').value.trim();c.reg=+$('#c-reg').value||0;c.cal={ini:ci,fim:cf,per:P.sort((a,b)=>a.ini.localeCompare(b.ini))};c.atrib=A;c.vinc={jornada:+$('#c-jor').value};c.disciplinas=uniq([...c.disciplinas,...A.map(a=>a.disc)]);
+ $$('#c-mods .row').forEach(r=>{const m=c.modelos.find(x=>x.id===r.dataset.id);if(m)m.nome=r.querySelector('.m-nome').value.trim()||m.nome});
+ const keep=new Set($$('#c-mods .row').map(r=>r.dataset.id));c.modelos=c.modelos.filter(m=>keep.has(m.id));
+ save();config();toast('Configurações salvas.'+(ren?` ${ren} item(ns) renomeado(s) também nos lançamentos.`:''))};
+$('#c-head').onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const k=Math.min(1,1400/im.width),cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(im,0,0,cv.width,cv.height);S.cfg.head=cv.toDataURL('image/jpeg',.9);save();config();toast('Cabeçalho guardado; ele aparece no relatório.')};im.src=rd.result};rd.readAsDataURL(f);e.target.value=''};
+$('#c-headrm').onclick=()=>{delete S.cfg.head;save();config();toast('Cabeçalho removido.')};
+$('#c-copy').onclick=async()=>{const j=JSON.stringify(S);$('#c-json').value=j;try{await navigator.clipboard.writeText(j);toast('Backup copiado.')}catch(e){toast('Backup exibido no campo abaixo; copie manualmente.')}};
+$('#c-rest').onclick=()=>{try{const o=JSON.parse($('#c-json').value);if(!Array.isArray(o.regs)||!o.cfg)throw 0;const old=S;delete o.user;S=migrate(o);S.user=old.user;save();config();toast(`Restaurados ${o.regs.length} lançamentos.`,()=>{S=old;save();config()})}catch(e){toast('Texto inválido: cole um backup JSON deste sistema.')}};
+$('#c-reset').onclick=()=>$('#c-cnf').hidden=false;$('#c-no').onclick=()=>$('#c-cnf').hidden=true;
+$('#c-yes').onclick=()=>{const old=S;S=migrate({regs:seedRegs(),drafts:old.drafts,cfg:defCfg()});S.user=old.user;S.cfg={...old.cfg,disciplinas:S.cfg.disciplinas,tipos:S.cfg.tipos,descricoes:S.cfg.descricoes,resultados:S.cfg.resultados,fech:{}};save();config();$('#c-cnf').hidden=true;toast('Lançamentos da planilha recarregados.',()=>{S=old;save();config()})};
+
+/* ---------- Legislação ---------- */
+const f1=x=>Number.isInteger(x)?String(x):x.toLocaleString('pt-BR');
+function leiMat(){const c=MAT[+$('#lm-cur').value];if(!c)return;$('#lm-info').textContent=curInfo(c);
+ $('#lm-tabs').innerHTML=c.etapas.map(e=>`<h3 style="font-size:16px;margin:16px 0 6px">${esc(e.nome)}${e.titulo?' — '+esc(e.titulo):''} <span class="note">(${e.disc.reduce((s,d)=>s+d.aulas,0)} aulas/semana)</span></h3><div class="scroll"><table class="mt"><tr><th>Cód.</th><th>Disciplina</th><th>Tipo</th><th class="r">C.H.</th><th class="r">Aulas/sem</th></tr>${e.disc.map(d=>`<tr><td class="num">${d.cod}</td><td>${esc(d.nome)}</td><td class="tp">${esc(d.tipo)}</td><td class="r num">${d.ch.toLocaleString('pt-BR')} h</td><td class="r num">${d.aulas}</td></tr>`).join('')}</table></div>`).join('')}
+$('#lm-cur').onchange=leiMat;
+function lei(){if(!$('#lm-cur').options.length){$('#lm-cur').innerHTML=MAT.map((c,i)=>`<option value="${i}">${esc(curTxt(c))}</option>`).join('')}leiMat();
+ $('#lei-regras').innerHTML=[
+  ['Hora-atividade = 1/3 da jornada semanal, em hora-relógio (60 min).','Portaria 3247/2024, art. 1º; Portaria 226/2022, art. 3º e §1º.'],
+  ['No mínimo 50% da HA na unidade escolar; o restante pode ser cumprido fora, em período coincidente com o expediente da jornada.','Portaria 226/2022, art. 3º, §§2º e 3º; Portaria 3247/2024, art. 1º, §1º. No sistema, conta como “na escola” o lançamento em local marcado assim.'],
+  ['ACT: 25 min de HA por aula semanal (jornada de 75 min por aula), metade na escola e metade fora.','Portaria 226/2022, art. 1º, §2º, e Anexo II.'],
+  ['Efetivo: HA pela jornada do cargo — 10 h = 200 min, 20 h = 400 min, 30 h = 600 min, 40 h = 800 min. As jornadas têm no mínimo 8, 16, 24 e 32 aulas.','Portaria 3247/2024, art. 4º; tabela 2025.'],
+  ['Efetivo com aulas acima do mínimo: a parte na escola diminui 45 min por aula excedente (na escola = jornada − aulas × 45 min − metade da HA, limitada a metade da HA); a metade fora não muda.','Portaria 226/2022, art. 4º; reproduz exatamente a tabela efetivo 2025.'],
+  ['A HA deve ser cumprida semanalmente: o sistema confere cada semana (total e parte na escola), proporcional aos dias letivos.','Portaria 226/2022, arts. 6º e 11.'],
+  ['Metade da HA na escola é destinada a encontros de planejamento integrado; a parada pedagógica tem prioridade sobre eles. O painel mostra os tipos marcados como planejamento integrado como referência.','Portaria 226/2022, arts. 7º e 9º.'],
+  ['Convocações para reuniões, conselho de classe ou planejamento devem ser atendidas presencialmente, mesmo em período de HA.','Portaria 3247/2024, art. 5º.'],
+  ['Professor em mais de uma escola pode cumprir a HA proporcional em apenas uma delas. O sistema considera uma escola.','Portaria 226/2022, art. 5º.']
+ ].map(([a,b])=>`<li>${a}<br><span>${b}</span></li>`).join('');
+ const th=a=>'<tr>'+a.map(x=>`<th>${x}</th>`).join('')+'</tr>';
+ $('#lei-act').innerHTML=th(['Aulas','Jornada','Jornada (min)','HA total (min)','Na escola (min)','Fora (min)'])+LEG.actAnexo.map(([a,j,jm,t,e,f])=>`<tr><td>${a}</td><td>${j}</td><td class="${jm!==a*75?'dv':''}" title="${jm!==a*75?'Pela regra: '+a*75:''}">${jm}</td><td class="${t!==a*25?'dv':''}" title="${t!==a*25?'Pela regra: '+a*25:''}">${t}</td><td>${f1(e)}</td><td>${f1(f)}</td></tr>`).join('');
+ $('#lei-act25').innerHTML=th(['Aulas','HA total (min)','Na escola (min)','Na escola (h)','Na escola (aulas)'])+LEG.act25.map(([a,t,e,h,au])=>`<tr><td>${a}</td><td class="${t!==a*25?'dv':''}">${t}</td><td class="${Math.abs(e-a*12.5)>0.01?'dv':''}" title="Pela regra: ${f1(a*12.5)}">${f1(e)}</td><td>${h}</td><td>${au}</td></tr>`).join('');
+ $('#lei-ef').innerHTML=th(['Jornada','Aulas','HA total (min)','Na escola (min)','Na escola (h)','Na escola (aulas)'])+LEG.ef.map(([J,a,t,e,h,au])=>`<tr><td>${J} h</td><td>${a}</td><td>${t}</td><td>${e}</td><td>${h}</td><td>${au}</td></tr>`).join('');
+ $('#lei-3247').innerHTML=LEG.p3247.map(p=>`<p>${esc(p)}</p>`).join('');
+ $('#lei-226').innerHTML=LEG.p226.map(p=>`<p class="${p.old?'old':/^\((Redação|Parágrafo)/.test(p.t)?'red':''}">${esc(p.t)}</p>`).join('');
+ lcalc()}
+function lcalc(){const v={tipo:$('#lc-v').value,jornada:+$('#lc-j').value},n=Math.max(0,Math.round(+$('#lc-a').value||0));$('#lc-jb').hidden=v.tipo!=='efetivo';
+ const m=haMsg(v,n);$('#lc-r').innerHTML=`<b class="big num">${hm(m.h.t)}</b> por semana<br>`+m.html}
+['#lc-v','#lc-j','#lc-a'].forEach(s=>$(s).addEventListener('input',lcalc));
+
+/* ---------- Acesso e nuvem (Firebase) ---------- */
+const FBV='https://www.gstatic.com/firebasejs/10.12.2/';
+const ini=n=>(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(p=>p[0].toUpperCase()).join('');
+function conta(){const u=S.user;if(!u)return;$('#u-av').textContent=$('#u-av2').textContent=ini(u.nome);$('#u-nome').textContent=u.nome;$('#u-mail').textContent=u.email;$('#c-conta').textContent=`Conectado como ${u.nome} (${u.email})`}
+let fb=null,uidAtual=null,papel='professor',unsub=[],flushT=null,remoteDirty=false;
+const sorted=o=>Array.isArray(o)?o.map(sorted):o&&typeof o==='object'?Object.keys(o).sort().reduce((a,k)=>{if(o[k]!==undefined)a[k]=sorted(o[k]);return a},{}):o;
+const canon=o=>JSON.stringify(sorted(o));
+const clean=o=>JSON.parse(JSON.stringify(o));
+let synced={regs:{},cfg:'',head:'',drafts:'',log:''};
+const cfgSemHead=()=>{const c={...S.cfg};delete c.head;return c};
+const homeMsg=(m,err)=>{const e=$('#h-msg');e.textContent=m||'';e.classList.toggle('err',!!err)};
+const setSync=s=>{const e=$('#sync');if(e)e.textContent={ok:'sincronizado',pend:'salvando…',off:'sem conexão — salvo no aparelho',erro:'erro ao salvar'}[s]||s};
+const erroAuth=e=>({'auth/unauthorized-domain':'Este endereço ainda não está autorizado no Firebase (Authentication › Configurações › Domínios autorizados).','auth/network-request-failed':'Sem conexão com a internet.','auth/popup-closed-by-user':'','auth/operation-not-allowed':'O login com Google ainda não foi ativado no Firebase (Authentication › Método de login).'}[e.code]??('Não foi possível entrar: '+(e.code||e.message)));
+save=()=>{clearTimeout(flushT);setSync('pend');flushT=setTimeout(flush,500)};
+async function flush(){if(!fb||!uidAtual)return;const F=fb.F,db=fb.db,b0=['usuarios',uidAtual],ops=[],now={};
+ S.regs.forEach(r=>{const j=canon(r);now[r.id]=j;if(synced.regs[r.id]!==j)ops.push(['set',F.doc(db,...b0,'lancamentos',r.id),clean(r)])});
+ Object.keys(synced.regs).forEach(id=>{if(!(id in now))ops.push(['del',F.doc(db,...b0,'lancamentos',id)])});
+ const cs=cfgSemHead(),cj=canon(cs);if(cj!==synced.cfg)ops.push(['set',F.doc(db,...b0,'dados','config'),{v:S.v||4,cfg:clean(cs)}]);
+ const hj=S.cfg.head||'';if(hj!==synced.head)ops.push(['set',F.doc(db,...b0,'dados','cabecalho'),{img:hj}]);
+ const dj=canon(S.drafts);if(dj!==synced.drafts)ops.push(['set',F.doc(db,...b0,'dados','rascunhos'),{itens:clean(S.drafts)}]);
+ const lj=canon(S.log);if(lj!==synced.log)ops.push(['set',F.doc(db,...b0,'dados','historico'),{itens:clean(S.log)}]);
+ if(!ops.length){setSync(navigator.onLine===false?'off':'ok');return}
+ synced={regs:now,cfg:cj,head:hj,drafts:dj,log:lj};
+ if(navigator.onLine===false)setSync('off');
+ try{for(let i=0;i<ops.length;i+=400){const bt=F.writeBatch(db);ops.slice(i,i+400).forEach(([k,ref,d])=>k==='set'?bt.set(ref,d):bt.delete(ref));await bt.commit()}setSync('ok')}
+ catch(e){console.error(e);setSync('erro');toast('Não foi possível salvar na nuvem ('+(e.code||e.message)+'). Recarregue a página.')}}
+addEventListener('online',()=>save());addEventListener('offline',()=>setSync('off'));
+function curView(){const v=location.hash.slice(1);return V[v]?v:'painel'}
+function remoto(){const v=curView();if(v==='lancar'||v==='config'){remoteDirty=true;return}drafts();V[v]()}
+async function acesso(u){const F=fb.F,db=fb.db,uref=F.doc(db,'usuarios',u.uid);let us=await F.getDoc(uref);
+ if(!us.exists()){await F.setDoc(uref,{nome:u.displayName||'',email:u.email||'',foto:u.photoURL||'',papel:'professor',ativo:false,criadoEm:new Date().toISOString()});us=await F.getDoc(uref)}
+ let d=us.data();
+ if(!d.ativo){const aref=F.doc(db,'sistema','admin'),a=await F.getDoc(aref);
+  if(!a.exists()){await F.setDoc(aref,{uid:u.uid,email:u.email||'',desde:new Date().toISOString()});await F.updateDoc(uref,{ativo:true,papel:'admin'});d={...d,ativo:true,papel:'admin'}}}
+ papel=d.papel||'professor';return !!d.ativo}
+async function carregar(u){const F=fb.F,db=fb.db,b0=['usuarios',u.uid],g=n=>F.getDoc(F.doc(db,...b0,'dados',n));
+ const [cD,hD,dD,lD,rQ]=await Promise.all([g('config'),g('cabecalho'),g('rascunhos'),g('historico'),F.getDocs(F.collection(db,...b0,'lancamentos'))]);
+ const novo=!cD.exists(),st={v:novo?1:cD.data().v,regs:rQ.docs.map(x=>x.data()),drafts:dD.exists()?dD.data().itens||[]:[],log:lD.exists()?lD.data().itens||[]:[],cfg:novo?defCfg():cD.data().cfg};
+ if(hD.exists()&&hD.data().img)st.cfg.head=hD.data().img;
+ S=migrate(st);
+ if(novo){synced={regs:{},cfg:'',head:'',drafts:'',log:''};if(!S.cfg.prof)S.cfg.prof=u.displayName||''}
+ else{const rr={};S.regs.forEach(r=>rr[r.id]=canon(r));synced={regs:rr,cfg:canon(cfgSemHead()),head:S.cfg.head||'',drafts:canon(S.drafts),log:canon(S.log)}}
+ save();
+ unsub.push(F.onSnapshot(F.collection(db,...b0,'lancamentos'),snap=>{let ch=false;snap.docChanges().forEach(c=>{if(c.doc.metadata.hasPendingWrites)return;const id=c.doc.id;
+   if(c.type==='removed'){if(id in synced.regs){delete synced.regs[id];S.regs=S.regs.filter(r=>r.id!==id);ch=true}return}
+   const d=norm(c.doc.data()),j=canon(d);if(synced.regs[id]!==j){const i=S.regs.findIndex(r=>r.id===id);if(i>=0)S.regs[i]=d;else S.regs.push(d);synced.regs[id]=j;ch=true}});if(ch)remoto()}));
+ const ouvir=(n,fn)=>unsub.push(F.onSnapshot(F.doc(db,...b0,'dados',n),s=>{if(s.metadata.hasPendingWrites||!s.exists())return;fn(s.data())}));
+ ouvir('config',d=>{const cs=d.cfg||{},j=canon(cs);if(j===synced.cfg)return;const h=S.cfg.head;S.cfg=cs;if(h)S.cfg.head=h;migrate(S);synced.cfg=canon(cfgSemHead());remoto()});
+ ouvir('cabecalho',d=>{const h=d.img||'';if(h===synced.head)return;S.cfg.head=h;synced.head=h;remoto()});
+ ouvir('rascunhos',d=>{const j=canon(d.itens||[]);if(j===synced.drafts)return;S.drafts=(d.itens||[]).map(norm);synced.drafts=j;remoto()});
+ ouvir('historico',d=>{const j=canon(d.itens||[]);if(j===synced.log)return;S.log=d.itens||[];synced.log=j;remoto()})}
+async function usuarios(){const sec=$('#c-usrsec');sec.hidden=papel!=='admin';if(papel!=='admin'||!fb)return;
+ try{const q=await fb.F.getDocs(fb.F.collection(fb.db,'usuarios'));const L=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.ativo-b.ativo)||(a.nome||'').localeCompare(b.nome||''));
+  $('#c-usr').innerHTML='<tr><th>Nome</th><th>E-mail</th><th>Situação</th><th></th></tr>'+L.map(x=>`<tr><td>${esc(x.nome)}</td><td>${esc(x.email)}</td><td>${x.papel==='admin'?'Administrador':x.ativo?'Ativo':'<b class="n">Aguardando aprovação</b>'}</td><td class="r">${x.id===uidAtual?'':`<button type="button" class="btn" data-uat="${esc(x.id)}" data-v="${x.ativo?0:1}">${x.ativo?'Desativar':'Aprovar'}</button>`}</td></tr>`).join('')}
+ catch(e){$('#c-usr').innerHTML=`<tr><td>Não foi possível listar os usuários (${esc(e.code||e.message)}).</td></tr>`}}
+$('#c-usr').addEventListener('click',async e=>{const b=e.target.closest('[data-uat]');if(!b)return;b.disabled=true;
+ try{await fb.F.updateDoc(fb.F.doc(fb.db,'usuarios',b.dataset.uat),{ativo:b.dataset.v==='1'});toast(b.dataset.v==='1'?'Usuário aprovado.':'Usuário desativado.')}catch(er){toast('Não foi possível alterar: '+(er.code||er.message))}usuarios()});
+function sairLocal(){unsub.forEach(f=>f());unsub=[];uidAtual=null;S=migrate({regs:[],drafts:[],cfg:defCfg()});document.body.classList.add('out');window.scrollTo(0,0)}
+const sair=async()=>{clearTimeout(flushT);try{await flush()}catch(e){}try{await fb.A.signOut(fb.auth)}catch(e){}sairLocal()};
+$('#u-sair').onclick=sair;$('#c-sair').onclick=sair;$('#h-sair2').onclick=sair;
+$('#h-google').onclick=async()=>{if(!fb)return;const p=new fb.A.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});homeMsg('');
+ try{await fb.A.signInWithPopup(fb.auth,p)}catch(e){if(['auth/popup-blocked','auth/operation-not-supported-in-this-environment'].includes(e.code)){try{await fb.A.signInWithRedirect(fb.auth,p)}catch(e2){homeMsg(erroAuth(e2),true)}}else{const m=erroAuth(e);if(m)homeMsg(m,true)}}};
+async function iniciar(){document.body.classList.add('out');$('#h-google').disabled=true;homeMsg('Carregando…');
+ let conf;try{conf=(await import('./firebase-config.js')).firebaseConfig}catch(e){homeMsg('Arquivo firebase-config.js não encontrado.',true);return}
+ if(!conf||!conf.apiKey||/COLE/i.test(conf.apiKey)){homeMsg('Configuração do Firebase pendente: preencha o arquivo firebase-config.js com as chaves do seu projeto.',true);return}
+ let A,Au,Fs;try{[A,Au,Fs]=await Promise.all([import(FBV+'firebase-app.js'),import(FBV+'firebase-auth.js'),import(FBV+'firebase-firestore.js')])}catch(e){homeMsg('Sem conexão para carregar o sistema. Verifique a internet e recarregue.',true);return}
+ const app=A.initializeApp(conf),auth=Au.getAuth(app);let db;
+ try{db=Fs.initializeFirestore(app,{localCache:Fs.persistentLocalCache({tabManager:Fs.persistentMultipleTabManager()})})}catch(e){db=Fs.getFirestore(app)}
+ fb={app,auth,db,F:Fs,A:Au};
+ Au.getRedirectResult(auth).catch(e=>{const m=erroAuth(e);if(m)homeMsg(m,true)});
+ Au.onAuthStateChanged(auth,async u=>{unsub.forEach(f=>f());unsub=[];
+  if(!u){sairLocal();$('#h-pend').hidden=true;$('#h-google').hidden=false;$('#h-google').disabled=false;homeMsg('');return}
+  $('#h-google').disabled=true;homeMsg('Entrando…');
+  try{const ok=await acesso(u);
+   if(!ok){$('#h-google').hidden=true;$('#h-pend').hidden=false;$('#h-pendtxt').textContent=`Você entrou como ${u.email}. O administrador do sistema precisa aprovar seu acesso; depois disso, é só recarregar a página.`;homeMsg('');return}
+   uidAtual=u.uid;await carregar(u);S.user={nome:u.displayName||u.email,email:u.email||'',foto:u.photoURL||'',papel};
+   homeMsg('');$('#h-google').hidden=false;$('#h-pend').hidden=true;document.body.classList.remove('out');conta();route();setSync(navigator.onLine===false?'off':'ok')}
+  catch(e){console.error(e);$('#h-google').disabled=false;homeMsg('Não foi possível abrir seus dados ('+(e.code||e.message)+').',true)}})}
+
+/* ---------- Rotas ---------- */
+const V={painel,lancar:()=>lancar(editId),registros,resumo,relatorio,lei,config};
+function route(){let v=location.hash.slice(1);if(!V[v])v='painel';
+ $$('.view').forEach(s=>s.hidden=s.id!=='v-'+v);$$('.nav a').forEach(a=>a.toggleAttribute('aria-current',a.dataset.v===v));
+ $('.fab').style.display=v==='lancar'?'none':'';drafts();V[v]();window.scrollTo(0,0)}
+addEventListener('hashchange',()=>{if(!S.user)return;if(remoteDirty){remoteDirty=false}route()});
+iniciar();
+}
+</script>
+</body>
+</html>

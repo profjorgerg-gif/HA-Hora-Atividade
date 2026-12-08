@@ -1,0 +1,51 @@
+rules_version = '2';
+
+// Regras do sistema Hora Atividade (CEDUP Hermann Hering).
+// Copie todo este texto em: Console do Firebase › Firestore Database › Regras › Publicar.
+//
+// - O primeiro usuário que entrar vira administrador (documento sistema/admin).
+// - Os demais ficam "aguardando aprovação" até o administrador aprovar.
+// - Cada professor lê e grava apenas os próprios dados (usuarios/{uid}/...).
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function logado() { return request.auth != null; }
+    function temAdmin() { return exists(/databases/$(database)/documents/sistema/admin); }
+    function ehAdmin() {
+      return logado() && temAdmin()
+        && get(/databases/$(database)/documents/sistema/admin).data.uid == request.auth.uid;
+    }
+    function ativo() {
+      return logado()
+        && get(/databases/$(database)/documents/usuarios/$(request.auth.uid)).data.ativo == true;
+    }
+
+    // Quem é o administrador. Só pode ser criado uma vez (pelo primeiro usuário).
+    match /sistema/admin {
+      allow read: if logado();
+      allow create: if logado() && request.resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Cadastro de cada usuário
+    match /usuarios/{uid} {
+      allow read: if logado() && (request.auth.uid == uid || ehAdmin());
+      // ao entrar pela primeira vez: cria o próprio cadastro, inativo e como professor
+      allow create: if logado() && request.auth.uid == uid
+        && request.resource.data.ativo == false
+        && request.resource.data.papel == 'professor';
+      // o administrador aprova/desativa; o próprio usuário só altera dados que não sejam acesso e papel
+      allow update: if ehAdmin()
+        || (logado() && request.auth.uid == uid
+            && request.resource.data.ativo == resource.data.ativo
+            && request.resource.data.papel == resource.data.papel);
+      allow delete: if ehAdmin();
+
+      // Lançamentos, configurações, rascunhos, histórico e cabeçalho do professor
+      match /{subcolecao}/{doc} {
+        allow read, write: if logado() && request.auth.uid == uid && ativo();
+      }
+    }
+  }
+}
